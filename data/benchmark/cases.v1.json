@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0-draft",
+  "cases": [
+    {
+      "id": "extract-01",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "structured_information_extraction",
+      "source": "Workshop: pottery. Room: Cedar. Starts: 10:30. Registration opens at 10:00.",
+      "task": {
+        "en": "Extract the room name.",
+        "hi": "कमरे का नाम निकालें।",
+        "hinglish": "Room ka naam nikaaliye."
+      },
+      "expected_answer": "Cedar",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "extract-02",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "structured_information_extraction",
+      "source": "Item: notebook; colour: green; quantity: 8. The storage box is blue.",
+      "task": {
+        "en": "Extract the notebook's colour.",
+        "hi": "नोटबुक का रंग निकालें।",
+        "hinglish": "Notebook ka colour nikaaliye."
+      },
+      "expected_answer": "green",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "extract-03",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "structured_information_extraction",
+      "source": "Train: Northstar. Platform: 4. Departure: 09:15. The next service uses platform 7.",
+      "task": {
+        "en": "Extract the platform number for Northstar.",
+        "hi": "नॉर्थस्टार का प्लेटफ़ॉर्म नंबर निकालें।",
+        "hinglish": "Northstar ka platform number nikaaliye."
+      },
+      "expected_answer": "4",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "extract-04",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "structured_information_extraction",
+      "source": "Recipe: oat bars. Oven temperature: 180 C. Bake time: 20 minutes.",
+      "task": {
+        "en": "Extract the oven temperature.",
+        "hi": "ओवन का तापमान निकालें।",
+        "hinglish": "Oven temperature nikaaliye."
+      },
+      "expected_answer": "180 C",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "classify-01",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "classification",
+      "source": "The package arrived two days before the promised date.",
+      "task": {
+        "en": "Classify delivery timing as EARLY, ON_TIME, or LATE.",
+        "hi": "डिलीवरी के समय को EARLY, ON_TIME या LATE में वर्गीकृत करें।",
+        "hinglish": "Delivery timing ko EARLY, ON_TIME ya LATE mein classify kijiye."
+      },
+      "expected_answer": "EARLY",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "classify-02",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "classification",
+      "source": "The package arrived on the promised date.",
+      "task": {
+        "en": "Classify delivery timing as EARLY, ON_TIME, or LATE.",
+        "hi": "डिलीवरी के समय को EARLY, ON_TIME या LATE में वर्गीकृत करें।",
+        "hinglish": "Delivery timing ko EARLY, ON_TIME ya LATE mein classify kijiye."
+      },
+      "expected_answer": "ON_TIME",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "classify-03",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "classification",
+      "source": "The package was dispatched on Monday and arrived three days after the promised date.",
+      "task": {
+        "en": "Classify delivery timing as EARLY, ON_TIME, or LATE.",
+        "hi": "डिलीवरी के समय को EARLY, ON_TIME या LATE में वर्गीकृत करें।",
+        "hinglish": "Delivery timing ko EARLY, ON_TIME ya LATE mein classify kijiye."
+      },
+      "expected_answer": "LATE",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "classify-04",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "classification",
+      "source": "The empty bottle is made entirely of glass. Its cap has been removed.",
+      "task": {
+        "en": "Classify the bottle material as GLASS, METAL, or PLASTIC.",
+        "hi": "बोतल की सामग्री को GLASS, METAL या PLASTIC में वर्गीकृत करें।",
+        "hinglish": "Bottle ke material ko GLASS, METAL ya PLASTIC mein classify kijiye."
+      },
+      "expected_answer": "GLASS",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "qa-01",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "document_qa",
+      "source": "On Mondays the library opens at 09:00 and closes at 17:00. On Tuesdays it opens at 10:00.",
+      "task": {
+        "en": "When does the library open on Mondays?",
+        "hi": "सोमवार को पुस्तकालय कब खुलता है?",
+        "hinglish": "Monday ko library kab khulti hai?"
+      },
+      "expected_answer": "09:00",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "qa-02",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "document_qa",
+      "source": "The garden has red roses and white lilies. The gate is blue.",
+      "task": {
+        "en": "What colour is the garden gate?",
+        "hi": "बगीचे के गेट का रंग क्या है?",
+        "hinglish": "Garden gate ka colour kya hai?"
+      },
+      "expected_answer": "blue",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "qa-03",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "document_qa",
+      "source": "The museum is open Tuesday through Saturday. Entry is free. The gift shop closes at 16:00.",
+      "task": {
+        "en": "What time does the museum open?",
+        "hi": "संग्रहालय कितने बजे खुलता है?",
+        "hinglish": "Museum kitne baje khulta hai?"
+      },
+      "expected_answer": "NOT_FOUND",
+      "scoring": "json_answer_exact_v1"
+    },
+    {
+      "id": "qa-04",
+      "version": "1.0-draft",
+      "review_status": "needs_human_review",
+      "category": "document_qa",
+      "source": "The cafe serves tea and soup. It closes at 18:00.",
+      "task": {
+        "en": "What is the price of the soup?",
+        "hi": "सूप की कीमत क्या है?",
+        "hinglish": "Soup ki price kya hai?"
+      },
+      "expected_answer": "NOT_FOUND",
+      "scoring": "json_answer_exact_v1"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Draft prompt templates
+
+`templates.v1.json` is UTF-8 JSON with six versioned, unreviewed templates, one for each language (`en`, `hi`, `hinglish`) and strategy (`direct`, `structured`). Each template has `id`, `version`, `review_status`, `language`, `strategy`, and `template`. The only substitution fields are `{task}` and `{source}`: use the matching language's case task and the unchanged case source. Expected answers are never inserted into prompts. Each template specifies insufficient-evidence abstention as `NOT_FOUND`, exact source wording and capitalization for extraction and QA, and the task-specified label for classification. Each requires a single string-valued `answer` key in a JSON object, with no Markdown fences or extra text. Direct templates state the rules without steps; structured templates add an explicit sequence for applying the same rules. This difference may affect model behavior and should be reviewed as the intended strategy manipulation.
+
+These are drafts requiring human linguistic and equivalence review, not an implemented prompt renderer. Follow the checklist in `../benchmark/README.md`; Hinglish is code-mixed and not standardized.

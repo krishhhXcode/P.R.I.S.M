@@ -2,12 +2,12 @@
 
 ## M0 — foundation
 
-Status: checks passed for the documented foundation verification and ignore rules; local Git repository initialized. M0 is complete subject to review of these uncommitted files.
+Complete and committed. The local repository, canonical documentation, setup and foundation checks exist.
 
-Completed: canonical project documentation, minimal standard-library verification, safe environment placeholder, ignore rules and local Git initialization. No application or experimental components have been implemented.
+## M1 — benchmark and prompt design
 
-Pending: select and review the three task categories and benchmark cases; define versions and evaluation rules; select providers, models and verified pricing; implement the remaining roadmap. All experimental results remain unavailable.
+Status: in review, not complete. Twelve cases and six templates are drafts requiring human review. The selected categories are structured information extraction, classification and document-based question answering, with answerable and unanswerable QA. The M1-002 revision clarifies the response and abstention rules, revises cases and keeps English source text fixed across conditions. Targeted offline validation checks the draft structure, not its linguistic quality or correctness.
 
-Blockers: none identified for the foundation. Provider selection and pricing are unresolved decisions for later work, not verified facts.
+Pending: human review of every case and language/strategy template, correction and versioning of any resulting changes, and review approval. Provider selection, models and verified pricing remain deferred. No model calls, experimental results, runner, evaluator or dashboard exist.
 
-Next action: review the foundation and, when authorized, stage and commit the named files; then receive the next milestone-specific task.
+Next action: have reviewers use the checklist in `data/benchmark/README.md`, record their findings and revise drafts before approving M1.

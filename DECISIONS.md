@@ -10,4 +10,12 @@ Provider selection, model identifiers and pricing are not verified. Keep them co
 
 ## 2026-12-14 — Pilot scope and experimental integrity
 
-Plan for 12 manually reviewed cases in three categories, three instruction languages, two prompt strategies and two configurable models. The categories and cases are not yet selected. Keep prompt engineering in scope; learned soft prompt tuning is a separate future extension. Preserve failures, missing usage and cost, raw records and reproducible scoring.
+Plan for 12 manually reviewed cases in three categories, three instruction languages, two prompt strategies and two configurable models. The categories were subsequently selected as recorded below; the cases remain draft. Keep prompt engineering in scope; learned soft prompt tuning is a separate future extension. Preserve failures, missing usage and cost, raw records and reproducible scoring.
+
+## 2026-12-14 — M1 categories and draft format
+
+Use structured information extraction, classification and document-based question answering, including answerable and unanswerable cases. Store draft cases and prompt templates as versioned UTF-8 JSON with a common JSON answer contract; human review is required before use. The M1–M8 sequence follows the corrected roadmap. Hinglish is a code-mixed condition.
+
+## 2026-12-14 — Fixed English source in M1 draft
+
+Keep each case source in English across instruction-language and strategy conditions to isolate instruction variation while holding source text constant. Conclusions are limited to instruction-language variation over English source content and do not establish performance on translated sources. Hinglish is code-mixed and variable; all variants remain subject to human review.

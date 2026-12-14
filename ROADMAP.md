@@ -1,13 +1,11 @@
 # Roadmap
 
-All milestones beyond the foundation are planned; their ordering and scope may be refined by the Master Architect.
-
-- **M0 — Foundation:** local Git repository and canonical documentation exist; setup and lightweight verification run; ignore rules are checked; no secrets or results are committed.
-- **M1 — Benchmark design:** three task categories and 12 objectively assessable cases are specified, reviewed for language equivalence and consistent expected answers, and versioned.
-- **M2 — Prompt design:** direct and structured templates for English, Hindi and Hinglish are versioned and reviewed for comparable intent and task content.
-- **M3 — Provider adapters:** two configurable model selections can be invoked through tested adapters; configuration, errors, usage availability and raw responses are captured without hard-coded credentials.
-- **M4 — Execution and storage:** a small authorized smoke test and controlled runs can be configured, persisted in local SQLite and traced to versions and model settings; failures are retained.
-- **M5 — Evaluation:** versioned deterministic scoring is tested against known cases, preserves raw responses and reports failures and missing evaluations separately.
-- **M6 — Analysis:** accuracy and latency summaries expose denominators and failures; usage and cost are reported only where supported by recorded usage and verified pricing.
-- **M7 — Dashboard and export:** a local interactive interface displays documented analysis and exports results with traceable configuration and limitations.
-- **M8 — Pilot validation:** reviewed pilot runs and reproducibility checks are documented; limitations and missing data are disclosed, with no universal ranking claims.
+- **M0 — Foundation:** repository and canonical documentation exist; local setup and foundation checks pass; secrets and generated data are excluded.
+- **M1 — Benchmark and prompt templates:** 12 versioned cases across the three selected categories and six language/strategy templates pass offline validation and human review for equivalence, correctness and ambiguity. Until that review, M1 remains in review.
+- **M2 — Provider integration and response recording:** configurable adapters record model settings, raw responses, errors, latency and available usage without hard-coded credentials; adapter tests pass.
+- **M3 — Experiment runner:** configurable, traceable runs persist cases, prompts, settings and outcomes locally; failures and retries are retained and a small authorized smoke test succeeds.
+- **M4 — Deterministic evaluation:** versioned scoring rules are implemented and tested against known valid, invalid and missing responses; raw records and failures remain accessible.
+- **M5 — Dashboard and exports:** a local dashboard displays traceable summaries with failure denominators and exports records and configuration.
+- **M6 — Real pilot and analysis:** an authorized pilot follows the reviewed protocol; accuracy, latency, missing usage and verifiable costs are analyzed with limitations documented.
+- **M7 — Testing, documentation and presentation:** relevant tests pass, setup and reproducibility instructions are verified, and a presentation accurately describes methods, results and limitations.
+- **M8 — Optional extensions:** separately approved extensions have explicit scope and acceptance criteria; learned soft prompt tuning remains outside the MVP unless separately approved.

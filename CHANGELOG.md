@@ -4,3 +4,6 @@
 
 - Established the local repository foundation, canonical project documents, safe configuration placeholder and ignore rules.
 - Added a lightweight standard-library verification of required foundation files and documentation consistency. No experimental platform components or results are included.
+
+- Drafted 12 benchmark cases, six instruction templates, a review checklist and offline validation; human review remains outstanding. Corrected the planned milestone sequence and selected categories.
+- Revised the unreviewed M1 drafts for insufficient-evidence abstention, strict JSON output, exact source values, case variety and fixed-English-source limitations.
