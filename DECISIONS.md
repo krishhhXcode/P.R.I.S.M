@@ -75,3 +75,7 @@ Prepare a 144-request matrix, with 72 requests per model, but do not use the cur
 ## 2026-12-14 — Verification quota reserve and missing Groq content
 
 Flag initial pilot caps outside exactly 144 total and 72 per model, or above the supplied per-model daily limit. Treat the separately authorized verification call as an extra request for a named model; if its model is unknown, quota sufficiency remains unknown. Preserve valid usage and finish reason when non-text response content is an error. These are offline preparation rules, not authorization or verified quota.
+
+## 2026-12-14 — Full-pilot executor foundation
+
+Add a sequential executor that commits the complete unique manifest, requires explicit caps and free/quota/finish-check attestations, enforces global monotonic pacing, stops on errors and skips all previously started items on explicit continuation. There is no retry feature. Concurrent sessions are guarded by a lock file and durable database lease; stale locks require manual review. The executor is offline-tested and the full pilot remains unexecuted.

@@ -74,4 +74,4 @@ New M6 smoke-test databases record `m6_smoke_test` as a run purpose and include 
 
 The reported unbalanced `m6_smoke_test` saved six successful attempts, all six format-valid and correct, with usage present for all. One GPT OSS Hindi/structured QA response used 256 output tokens at its 256-token maximum; its finish reason was not saved, so normal completion versus truncation is unknown. This is not a model comparison or the full pilot, and no cost is inferred.
 
-For the offline-only 144-request full-pilot dry run and the unimplemented pacing, manifest and continuation requirements, see `M6_FULL_PILOT_PLAN.md`. The existing runner is not ready to execute the full pilot.
+For the 144-request dry run, offline-tested manifest executor, pacing and continuation workflow, see `M6_FULL_PILOT_PLAN.md`. The full pilot remains unexecuted and requires review, a separately authorized finish-reason check, current free-access and quota verification, and separate authorization.

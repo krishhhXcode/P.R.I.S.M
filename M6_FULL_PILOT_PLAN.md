@@ -1,6 +1,6 @@
 # M6 full-pilot preparation
 
-**Status: design and offline dry run only. Do not execute the full pilot with the current runner.** The runner does not yet implement pacing, a persistent planned-request manifest, or safe continuation. The full pilot is unexecuted and M6 remains in progress. The hard budget is ₹0; no paid fallback, billing enablement or payment details are authorized.
+**Status: offline-tested executor prepared, pending review and a separately authorized live finish-reason verification. The full pilot is unexecuted and M6 remains in progress.** Do not execute until the preflight checks and separate authorization below are complete. The hard budget is ₹0; no paid fallback, billing enablement or payment details are authorized.
 
 ## Matrix and offline dry run
 
@@ -25,15 +25,33 @@ All flags are planning inputs, not proof of available access or quota. The suppl
 3. Verify the selected benchmark and template versions, model IDs, settings and the Free-plan limits at the time of execution. Preserve the matching files unchanged; version labels are not content-hash verification. Keep the API key in the environment and out of output, files, logs and settings.
 4. Only after separate authorization and the same free-quota checks, perform a **small live finish-reason verification** in a new, separate database, with an explicit limit of one request. Inspect the provider-reported finish reason, raw response and usage as available; `length` and a missing reason must remain distinguishable. A missing reason cannot prove normal completion. This verification consumes quota and its cost is not inferred. No such verification is performed by the dry-run tool.
 
-## Required execution and continuation design — not implemented
+## Offline executor and operator workflow
 
-A later, reviewed execution tool must implement all of the following before any full run:
+`prism.full_pilot` defaults to a credential-free dry run. It makes no database and no calls without `--execute`. The more detailed `prism.pilot_dry_run` lists the matrix and quota assumptions. The full-pilot executor is offline-tested only; review it and complete the separate finish-reason verification before any real run. Use `--model-a` and `--model-b` to choose distinct nonblank model IDs for a new manifest; both dry-run and execution output display the selected IDs. Omitted options use the candidate IDs.
 
-- Exclusively create a new database, for example `prism_m6_full_pilot.sqlite3`, with run purpose `m6_full_pilot`. Before requests, durably store all 144 planned items and their unique identity `(run_id, case_id, language, strategy, provider, exact model ID, repetition)`, benchmark/case/template versions, settings and rendered prompt. Enforce uniqueness transactionally. Record planned versus started, succeeded, failed and ambiguous outcomes separately; do not infer outcomes from missing rows. Preserve run identifiers, raw responses, finish reasons, timestamps, latency, usage and errors, leaving missing values null.
-- Require an explicit total request limit of at most 144 for the initial full matrix and an explicit per-model limit of at most 72. Limits apply to attempted calls, including errors and any separately authorized retries; never infer free quota from the cap. Ensure quotas include any prior smoke and finish-verification calls and other clients. No automatic retry, parallel execution or paid fallback.
-- Use configurable, enforced global spacing based on a monotonic clock. With the **reported** 10/minute/model limit, at least 7 seconds between all request starts is a conservative illustrative setting: it is stricter than the per-model rate for this one process, provided no other traffic shares the limit. It is not a guarantee against provider windows, account-wide limits, token limits, clock/reset behavior, concurrent usage or changed limits. Set a longer interval or lower caps when verified limits require it. Persist or conservatively re-establish pacing state after interruption; do not burst on restart.
-- Stop immediately on any quota, authentication, access, Cloudflare, network, provider, storage or unexpected error; persist the stopping attempt and all prior records. Do not automatically retry or proceed to another provider. If a process terminates after marking an item started but before recording its response, mark it **ambiguous**: it may have reached the provider and consumed quota. Do not automatically resend it or call it a failure/success.
-- Continuation must be a separate, explicit, reviewed operator action against the same immutable manifest and database. Recheck free access, request/token quotas and limits, and inspect every started/ambiguous and failed attempt. Automatically skip all previously started items, including ambiguous outcomes. Any retry or replacement requires an explicit per-item decision and authorization, a new attempt number linked to the original, updated quota accounting and a clear record; do not rewrite or discard prior attempts. Never auto-retry. Prevent concurrent executors from claiming the same item. If uniqueness, status or quota cannot be established, stop. The current runner has none of these manifest/continuation guarantees.
+```powershell
+.\.venv\Scripts\python.exe -m prism.full_pilot
+```
+
+Only after separate authorization and the preflight above, the initial command would be:
+
+```powershell
+.\.venv\Scripts\python.exe -m prism.full_pilot --execute --database prism_m6_full_pilot.sqlite3 --total-cap 144 --per-model-cap 72 --rpm 10 --interval-seconds 7 --confirm-free --confirm-quota --confirm-finish-check
+```
+
+The confirmation flags are **operator attestations**, not automated checks or a cost guarantee. They assert that current free access and request/token quota have been independently verified, and that the separately authorized finish-reason check has been completed. If any of these cannot be confirmed within the ₹0 budget, stop. Quota must include the verification call, earlier activity, concurrent users and model/account token limits. Configured caps count attempted calls, including failed and interrupted attempts; they are not quota verification. Caps may be set lower, never above 144 total or 72 per model. There is no retry functionality or paid fallback.
+
+The executor exclusively creates the new database and commits a uniquely constrained 144-item manifest and `m6_full_pilot` purpose before any call. Each item includes versions, model, settings and rendered prompt. It commits a `started` claim and attempt before calling the provider, then records response or error, usage, latency, finish reason and completion time when available. Any provider or unexpected error stops the session; storage failures stop execution. Missing values remain unknown. Each invocation waits a full interval before its first request and uses a monotonic clock thereafter. The default 7-second global interval is stricter than the last reported 10/minute/model for this process alone; it cannot guarantee compliance with current quotas, other clients, token limits or provider windows. Choose stricter verified limits as necessary.
+
+Unexpected provider exceptions record nonnegative elapsed latency when measurable; exception text is withheld. A normal interruption leaves a previously started item as `started` (ambiguous): it may have reached the provider. No automatic resend occurs. Continuation is a separate deliberate action after inspecting state and rechecking access, quota and authorization:
+
+```powershell
+.\.venv\Scripts\python.exe -m prism.full_pilot --execute --continue-run --database prism_m6_full_pilot.sqlite3 --total-cap 144 --per-model-cap 72 --rpm 10 --interval-seconds 7 --confirm-free --confirm-quota --confirm-finish-check
+```
+
+On continuation, the CLI displays the saved manifest model IDs in their original A/B order, planned counts, attempt counts and state; it does not construct a new default plan. Model overrides are optional, but any supplied `--model-a` or `--model-b` must match the corresponding saved ID. Continuation skips every previously started item, including failed and ambiguous items, and counts them against the caps. It never retries. A per-item retry mechanism is not implemented. Execution reports `complete` only when all 144 items succeeded, `partial / cap reached` when planned items remain, `failed` when an error is recorded, and `ambiguous` when a started outcome is unresolved. Execution exit codes are 0 for complete, 3 for partial, 2 for failure or validation error, and 4 for ambiguous; ambiguous takes precedence if both ambiguous and failed items exist. A successful dry inspection returns 0 without claiming the pilot is complete. `status(path)` reports planned/status counts and total/per-model attempts; `inspect_manifest(path)` returns each item's state and timestamps for local inspection. The existing evaluator can evaluate recorded attempts and the dashboard can inspect their evaluation batch, but planned items without attempts appear only in the manifest.
+
+An exclusive lock file and a persistent SQLite executor lease prevent concurrent sessions. A hard process crash can leave either lock behind; the executor will refuse automatic recovery. Before any manual lock/lease removal, an operator must establish that no executor is active, preserve the database, inspect ambiguous attempts and obtain appropriate authorization. No automatic stale-lock clearing is implemented. A failed initialization can leave a new file without a complete manifest; preserve and inspect it rather than overwriting it.
 
 ## Evaluation and inspection after an authorized run
 
