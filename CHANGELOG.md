@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Reworked the portfolio landing page, added privacy-reviewed aggregate dashboard screenshots and an offline fake-provider demo generator with focused tests. After an earlier installation failure, Krish installed requirements in the clean environment; master review verified Streamlit 1.59.1, 87 passing offline tests and a headless simulated-demo check. The first headless attempt timed out at three seconds; a retry with a longer timeout passed.
+
 - Drafted a demo script, portfolio description, LinkedIn announcement and dashboard screenshot checklist for review; no presentation was published.
 
 - Corrected the offline dry-run status and clarified its hypothetical additional verification reserve; future live work still requires verified current access, quota and authorization.
