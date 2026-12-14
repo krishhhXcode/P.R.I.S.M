@@ -10,3 +10,5 @@
 - Recorded the reported M1 reviews and accepted version 1.0 for the limited pilot. Added a validated offline provider interface and clearly simulated fake provider; real integrations remain pending.
 - Added an offline-tested Groq chat-completions adapter with configurable models, environment-based credentials and no retries; live access and billing remain unverified.
 - Recorded the reported Groq Free plan and status-only connectivity checks for both candidate models; marked M2 complete and deferred durable experiment history to M3.
+- Added an offline-tested sequential experiment planner and SQLite attempt persistence; real runner smoke testing remains pending.
+- Updated the M3 runner to stop on authentication, rate-limit and Cloudflare-block errors, preserve unknown provenance until a provider response, and test prompt combinations offline.

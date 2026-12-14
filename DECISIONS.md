@@ -31,3 +31,11 @@ Implement the Groq chat-completions API with the standard library and configurab
 ## 2026-12-14 — Reported Groq connectivity and M2 completion
 
 Record Krish’s reported $0 Free plan and one status-only successful connectivity test per candidate model following the User-Agent fix. Earlier requests encountered Cloudflare 1010. The tests did not capture response text, usage, actual costs or timings and are not benchmark evidence. M2 meets its provider and response-record criteria; durable experiment history belongs to M3. The ₹0 budget remains binding, and provider limits may change.
+
+## 2026-12-14 — Sequential local M3 runner
+
+Plan and validate a selected matrix before execution, require an explicit request limit, and commit each SQLite attempt independently. Default to the fake provider only for fake plans; real provider injection is explicit. Record unexpected provider exception types without their text and stop that run. No automatic retries or parallelism are introduced. M3 remains in progress pending a separately authorized small real smoke test within the ₹0 budget.
+
+## 2026-12-14 — M3 stopping and provenance rules
+
+Stop after recording authentication, rate-limit or Cloudflare 1010 errors; continue after other returned errors. Before a validated provider response, including an interrupted or exceptional attempt, simulation provenance is unknown. Returned responses retain their explicit simulated flag. Expected answers are resolved from the matching unchanged versioned benchmark file rather than stored in SQLite; there is no snapshot or hash.
