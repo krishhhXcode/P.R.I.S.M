@@ -1,6 +1,6 @@
 # Planned pilot protocol
 
-This protocol is a plan, not evidence of an implemented or executed experiment.
+This protocol describes the planned pilot. A single runner/persistence smoke request has been reported; no benchmark has been executed.
 
 ## Matrix and review
 
@@ -12,7 +12,7 @@ Record model and provider configuration, prompt and benchmark versions, executio
 
 ## Records and evaluation
 
-Retain raw prompts and responses, request outcomes, errors, latency, configuration and identifiers needed to trace each run. Record token usage when supplied and explicitly mark it missing otherwise. Report cost only when usage and applicable pricing are verifiable; preserve missing or unknown values rather than guessing. Define and version deterministic evaluation rules and expected answers before analysis. Keep failures and unevaluated responses visible, report their counts and denominators, and document retries rather than silently excluding failures.
+Retain raw prompts and responses, request outcomes, errors, latency, configuration and identifiers needed to trace each run. Record token usage when supplied and explicitly mark it missing otherwise. Report cost only when usage and applicable pricing are verifiable; preserve missing or unknown values rather than guessing. Define and version deterministic evaluation rules and expected answers before analysis. Keep failures and unevaluated responses visible, report their counts and denominators, and document retries rather than silently excluding failures. M4 records format validity separately from correctness; invalid-format responses are scored incorrect, while failures, missing or unfinished responses and unscorable benchmark versions are not scored. Scoring relies on matching benchmark and case version labels and the corresponding file remaining unchanged; no content hash is verified.
 
 ## Limitations
 

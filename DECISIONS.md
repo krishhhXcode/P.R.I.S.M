@@ -39,3 +39,11 @@ Plan and validate a selected matrix before execution, require an explicit reques
 ## 2026-12-14 — M3 stopping and provenance rules
 
 Stop after recording authentication, rate-limit or Cloudflare 1010 errors; continue after other returned errors. Before a validated provider response, including an interrupted or exceptional attempt, simulation provenance is unknown. Returned responses retain their explicit simulated flag. Expected answers are resolved from the matching unchanged versioned benchmark file rather than stored in SQLite; there is no snapshot or hash.
+
+## 2026-12-14 — M3 smoke report and M4 evaluation records
+
+Accept the reported one-request runner/persistence smoke test for M3; it is not a benchmark or automated evaluation. Store M4 evaluations separately from attempts, retain explicit unscorable and failure states, and report format validity independently from answer correctness. Match benchmark and case version labels without claiming content-hash verification. M4 remains in progress pending review and a later end-to-end smoke test.
+
+## 2026-12-14 — Evaluation batches and draft compatibility
+
+Assign each evaluation call a unique batch ID and reject summaries mixing batches. Refuse legacy evaluation tables without batch IDs without changing their schema or rows; migration requires a separate explicit task. Boolean and SQLite integer flags share the same summary semantics, with unknowns excluded from assessed denominators.

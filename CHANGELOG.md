@@ -12,3 +12,5 @@
 - Recorded the reported Groq Free plan and status-only connectivity checks for both candidate models; marked M2 complete and deferred durable experiment history to M3.
 - Added an offline-tested sequential experiment planner and SQLite attempt persistence; real runner smoke testing remains pending.
 - Updated the M3 runner to stop on authentication, rate-limit and Cloudflare-block errors, preserve unknown provenance until a provider response, and test prompt combinations offline.
+- Recorded the reported one-request real M3 runner/persistence smoke test and added offline version-checked exact-answer evaluation; M4 awaits review.
+- Added evaluation batch identifiers, safe legacy-schema refusal and SQLite-compatible summary counts; M4 remains under review.
