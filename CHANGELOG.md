@@ -8,3 +8,4 @@
 - Drafted 12 benchmark cases, six instruction templates, a review checklist and offline validation; human review remains outstanding. Corrected the planned milestone sequence and selected categories.
 - Revised the unreviewed M1 drafts for insufficient-evidence abstention, strict JSON output, exact source values, case variety and fixed-English-source limitations.
 - Recorded the reported M1 reviews and accepted version 1.0 for the limited pilot. Added a validated offline provider interface and clearly simulated fake provider; real integrations remain pending.
+- Added an offline-tested Groq chat-completions adapter with configurable models, environment-based credentials and no retries; live access and billing remain unverified.

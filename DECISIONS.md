@@ -23,3 +23,7 @@ Keep each case source in English across instruction-language and strategy condit
 ## 2026-12-14 — Pilot review and offline provider foundation
 
 Accept the reviewed cases and templates as version 1.0 for the limited pilot, based on the reported reviews recorded in `data/benchmark/REVIEW.md`, without claiming professional translation validation. Use a common validated provider contract and an explicitly fake offline implementation for development. Defer selection and verification of real providers and models.
+
+## 2026-12-14 — Offline Groq adapter
+
+Implement the Groq chat-completions API with the standard library and configurable model identifiers. Two candidate models may use one adapter. Account billing, live access and a separately authorized small smoke test remain unverified. The budget is ₹0; no automatic retry or paid fallback is enabled.
