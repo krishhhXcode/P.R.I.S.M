@@ -32,6 +32,13 @@ class PilotDryRunTests(unittest.TestCase):
             self.assertEqual(main(['--remaining-a', '73', '--remaining-b', '72', '--verification-model', 'a']), 0)
         self.assertIn('BLOCKED:', output.getvalue())
         self.assertIn('not verified', output.getvalue())
+        self.assertIn('manifest-backed paced executor exists and was offline-tested', output.getvalue())
+        self.assertIn('finish-reason verification and the 144-request pilot were completed', output.getvalue())
+        self.assertIn('this dry-run command cannot execute requests', output.getvalue())
+        self.assertIn('independently checked current free access', output.getvalue())
+        self.assertIn('request and token quotas, plus explicit authorization', output.getvalue())
+        self.assertIn('INR 0 budget remains binding', output.getvalue())
+        self.assertNotIn('finish-reason live check, safe pacing', output.getvalue())
 
     def test_limits_and_verification_reserve_are_flagged(self):
         for key, value, text in (('request_limit', 143, 'below 144'), ('request_limit', 145, 'above 144'),
@@ -50,6 +57,7 @@ class PilotDryRunTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             main(['--remaining-a', '72', '--remaining-b', '72'])
         self.assertIn('verification reserve: unknown model', output.getvalue())
+        self.assertIn('Hypothetical additional finish-reason', output.getvalue())
         self.assertNotIn('cover the matrix and reserved verification call', output.getvalue())
 
     def test_invalid_pacing_and_limits_rejected(self):

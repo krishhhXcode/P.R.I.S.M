@@ -1,6 +1,6 @@
-# Planned pilot protocol
+# Pilot protocol
 
-This protocol describes the planned pilot. A one-request runner check, a temporary-copy evaluator check, a six-request pipeline smoke test and the 144-request pilot have been recorded. Offline pilot analysis is in review.
+This protocol describes the pilot design and its limits. A one-request runner check, a temporary-copy evaluator check, a six-request pipeline smoke test and the 144-request pilot have been recorded. Offline pilot analysis is complete for M6 following review corrections; see `docs/pilot_findings.md`.
 
 ## Matrix and review
 

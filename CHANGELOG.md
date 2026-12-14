@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Corrected the offline dry-run status and clarified its hypothetical additional verification reserve; future live work still requires verified current access, quota and authorization.
+
+- Reviewed setup, local dashboard, evaluation, data availability and offline analysis reproduction documentation; M7 remains in progress pending presentation and final review.
+
 - Corrected the pilot analysis review findings, protected input files from output overwrites, and reproduced the aggregate summary; M6 execution and offline analysis are complete with documented limitations.
 
 - Established the local repository foundation, canonical project documents, safe configuration placeholder and ignore rules.

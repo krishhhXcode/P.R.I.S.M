@@ -1,14 +1,14 @@
 # P.R.I.S.M. — Multilingual Prompt Intelligence Lab
 
-P.R.I.S.M. is a planned local research platform for studying how instruction language and prompting strategy affect LLM performance on equivalent, objectively assessable tasks. The pilot is planned around 12 manually reviewed cases across three task categories, English, Hindi and Hinglish, direct and structured prompting, and two configurable models. It is exploratory, not a representative comparison of all LLMs.
+P.R.I.S.M. is a local research project studying how instruction language and prompting strategy affect model performance on equivalent, objectively assessable tasks. Its completed exploratory pilot used 12 reviewed cases across three task categories, English, Hindi and Hinglish instructions, direct and structured prompting, and two models. It is not a representative comparison of all LLMs.
 
 ## Current status
 
-M0 establishes documentation, a local repository and a lightweight foundation check. No benchmark, model integration, experiment runner, evaluation engine or dashboard has been implemented as a production component. M3 runner and persistence are complete following the reported one-request real smoke test. M4 deterministic evaluation is complete following the reported review. M5 dashboard and export are complete for their stated criteria following the reported local check. M6 is complete for pilot execution and offline analysis after review corrections: findings are in `docs/pilot_findings.md` with aggregate tables in `docs/pilot_summary.json`. M1 cases and templates under `data/` are accepted for a small pilot following the reported review. M2 is complete for provider integration: Krish reported successful status-only connectivity tests for both candidate Groq models after the User-Agent fix. Fake outputs are not experimental results; future access and limits may change. The master architect reported a successful storage-and-evaluation check on a temporary copy of the smoke database; it is not a benchmark result.
+The repository contains a benchmark, provider adapters, a Python runner, a full-pilot command-line executor, a deterministic evaluator and a local Streamlit results dashboard. These are research tools, not production services. The dashboard inspects and exports saved results; experiment configuration and execution use the command line or Python interface, not a dashboard setup screen. M1–M6 are complete for their documented pilot criteria. M7 documentation and reproducibility work is in progress; presentation and final review remain. Findings and limitations are in `docs/pilot_findings.md`, with aggregate tables in `docs/pilot_summary.json`. Fake outputs are not experimental results; future provider access and limits may change.
 
 ## Local setup (Windows PowerShell)
 
-Prerequisites: Python 3 with `venv` and Git. Offline unit tests require only the standard library. The dashboard requires Streamlit 1.59.1, which was installed in the project virtual environment. A prior headless app test used the system installation on Python 3.14.0 and Windows.
+Prerequisites: Python 3 with `venv` and Git. From the repository root, create a virtual environment and run the offline tests; they require only the standard library, no credentials or network access. To use the dashboard, separately install the pinned Streamlit dependency (installation requires access to the package source) and start it:
 
 ```powershell
 python -m venv .venv
@@ -18,6 +18,16 @@ python -m venv .venv
 ```
 
 The unittest command runs offline benchmark, provider, runner, evaluator, dashboard and pilot-analysis tests. See `data/benchmark/README.md` and `data/prompts/README.md` for the pilot formats and review checklist.
+
+## What is included
+
+The repository includes the application and tests, the reviewed versioned benchmark and templates, and the published aggregate findings and summary. The original pilot SQLite database and raw responses are local, not distributed in Git. Independent recomputation requires access to the original database, the selected saved evaluation batch and the matching unchanged benchmark file. Version labels are checked but do not cryptographically establish historical file contents. See [analysis reproduction](docs/pilot_findings.md#reproduction) for the exact offline command and identifiers.
+
+Local `.env` files, virtual environments, SQLite databases and `results/` are ignored. Dashboard exports may include raw prompts and responses: save them in the ignored `results/` directory or another protected location. JSON files elsewhere are not automatically ignored. Do not commit credentials, local databases or raw exports.
+
+## Benchmark and prompting
+
+The versioned JSON benchmark contains four cases each for structured extraction, classification and document QA, including answerable and unanswerable QA. Each case supplies English source text, language-specific task instructions and one expected answer. Six templates combine English, Hindi or code-mixed Hinglish with direct or structured instructions; each rendered prompt uses the same English source and excludes the expected answer. See the format and review documentation under `data/` for the exact contract and limitations.
 
 Using the virtual environment's Python directly avoids requiring activation. `requirements.txt` pins Streamlit for the dashboard; Streamlit 1.59.1 was installed in the project virtual environment. `.env.example` names the Groq key variable; it contains no credential and is not loaded automatically.
 
@@ -29,7 +39,7 @@ Using the virtual environment's Python directly avoids requiring activation. `re
 
 `prism.groq_provider.GroqProvider` reads `GROQ_API_KEY` from the process environment and accepts a `ProviderRequest` with provider `groq` and a caller-supplied model ID. Supported scalar settings are `temperature`, `top_p`, `max_completion_tokens`, and `seed`; individual model support is unverified. Do not put a key in source, command history, test fixtures, or tracked files. The `.env` files are ignored but are not automatically loaded. The Groq adapter needs no additional Python dependency. If a response or error contains the exact API key, that substring is redacted before it enters a response record; otherwise returned model text is preserved.
 
-The budget is ₹0. Krish reported the $0 Free plan as current and a successful status-only connectivity test for each candidate model. The response text, usage, actual costs and timings were not captured; no benchmark was run. M2 is complete for its stated criteria, and durable experiment history belongs to M3. This setup does not itself authorize future live calls or smoke tests. No payment setup or paid fallback is included. The adapter has no automatic retries. `temperature=0` is converted by Groq to a very small positive value according to its compatibility documentation.
+The budget is ₹0. Krish reported the $0 Free plan as current and a successful status-only connectivity test for each candidate model. Response text, usage, actual costs and timings were not captured for those tests; they were not benchmark runs. M2 is complete for its stated criteria, and durable experiment history belongs to M3. This setup does not itself authorize future live calls or smoke tests. No payment setup or paid fallback is included. The adapter has no automatic retries. `temperature=0` is converted by Groq to a very small positive value according to its compatibility documentation.
 
 ## Offline runner and local records
 
@@ -46,7 +56,7 @@ run_id = run_experiment(plan, "local.sqlite3", request_limit=1)
 print(inspect_attempts("local.sqlite3", run_id))
 ```
 
-The fake provider is the default only for `fake` plans. A real provider must be explicitly supplied; this example makes no network calls. Attempts are committed individually, including provider-returned errors. Authentication, rate-limit and Cloudflare 1010 errors stop the run after the error is saved; other returned errors do not stop it. An unexpected provider exception records its type without exception text and stops the run. There are no automatic retries. A started or interrupted attempt, or an exception without a valid provider response, has `simulated` set to null (unknown). A valid returned response retains its explicit flag: 1 for simulated and 0 for real. Missing usage is stored as null. These rules apply to newly recorded attempts; databases created by earlier runner drafts are not automatically migrated. SQLite files are ignored by Git; records may contain prompts and responses, so protect local files. No automatic retries are implemented. A later end-to-end storage-and-evaluation smoke test requires separate authorization, and the ₹0 budget remains binding.
+The fake provider is the default only for `fake` plans. A real provider must be explicitly supplied; this example makes no network calls. Attempts are committed individually, including provider-returned errors. Authentication, rate-limit and Cloudflare 1010 errors stop the run after the error is saved; other returned errors do not stop it. An unexpected provider exception records its type without exception text and stops the run. There are no automatic retries. A started or interrupted attempt, or an exception without a valid provider response, has `simulated` set to null (unknown). A valid returned response retains its explicit flag: 1 for simulated and 0 for real. Missing usage is stored as null. These rules apply to newly recorded attempts; databases created by earlier runner drafts are not automatically migrated. SQLite files are ignored by Git; records may contain prompts and responses, so protect local files. Future live work requires separate authorization, and the ₹0 budget remains binding.
 
 Each saved attempt identifies its benchmark schema version, case ID and case version. Its expected answer is not stored in SQLite: resolving it requires the matching versioned benchmark file to remain available and unchanged. The runner does not snapshot or hash that file.
 
@@ -60,7 +70,7 @@ Krish reported a one-request M3 smoke test: `extract-01`, English/direct, `opena
 
 ## Local dashboard and export
 
-Run the Streamlit command above, enter the path of an existing SQLite database, then select a run and one evaluation batch. Filter or compare by model, language, strategy and case. Counts use the filtered attempts and show scored and format-assessed denominators; provenance and missing values are explicit. The dashboard reads only and does not run or evaluate experiments. Downloaded JSON includes the selected run ID, evaluation batch ID, run purpose when recorded, and active filters even when no rows match, plus selected attempt and evaluation fields including prompts, responses and configuration; protect these files. Non-finite or unsupported export values produce an error instead of a fabricated value. No cost is calculated.
+Run the Streamlit command above, open the local URL printed by Streamlit, enter the path of an existing compatible SQLite database (for example, `prism_m6_full_pilot.sqlite3` if available), then select a run and one existing evaluation batch. An absent database or batch cannot be reconstructed by the dashboard. Filter or compare by model, language, strategy and case. Counts use the filtered attempts and show scored and format-assessed denominators; provenance and missing values are explicit. The dashboard reads only and does not run or evaluate experiments. Downloaded JSON includes the selected run ID, evaluation batch ID, run purpose when recorded, and active filters even when no rows match, plus selected attempt and evaluation fields including prompts, responses and configuration; protect these files. Non-finite or unsupported export values produce an error instead of a fabricated value. No cost is calculated.
 
 A batch reflects the stored evaluations while attempt fields are read from the current database; modifying attempts after evaluation can make the two inconsistent. Version labels are checked during evaluation but no benchmark content hash is verified. Legacy evaluation schemas without batch identifiers are not migrated. M5 is complete for the stated criteria. The 44-test offline suite passed during master review, and an earlier system-Python headless Streamlit check passed.
 

@@ -51,7 +51,7 @@ def build_dry_run(*, model_a=MODEL_A, model_b=MODEL_B, rpm=10, daily_limit=100,
     if daily_limit < 72:
         issues.append('daily limit is below 72 per model')
     if verification_model is None:
-        issues.append('finish-reason verification model and one-request reserve are unknown')
+        issues.append('hypothetical additional finish-reason verification model and one-request reserve are unknown')
     for key, label, remaining in (('a', model_a, remaining_a), ('b', model_b, remaining_b)):
         required = 72 + int(verification_model == key)
         if remaining is None:
@@ -67,12 +67,12 @@ def main(argv=None):
     parser.add_argument('--model-b', default=MODEL_B)
     parser.add_argument('--rpm', type=int, default=10, help='Assumed maximum requests per minute per model.')
     parser.add_argument('--daily-limit', type=int, default=100, help='Assumed maximum requests per day per model.')
-    parser.add_argument('--interval-seconds', type=float, default=7.0, help='Proposed global spacing; execution is not implemented.')
+    parser.add_argument('--interval-seconds', type=float, default=7.0, help='Proposed global spacing; this command cannot execute.')
     parser.add_argument('--request-limit', type=int, default=144)
     parser.add_argument('--per-model-limit', type=int, default=72)
     parser.add_argument('--remaining-a', type=int)
     parser.add_argument('--remaining-b', type=int)
-    parser.add_argument('--verification-model', choices=('a', 'b'), help='Model reserved for the one-request finish-reason check, before the pilot.')
+    parser.add_argument('--verification-model', choices=('a', 'b'), help='Model for a hypothetical additional one-request finish-reason check in quota planning.')
     args = parser.parse_args(argv)
     try:
         plan, counts, issues = build_dry_run(model_a=args.model_a, model_b=args.model_b, rpm=args.rpm,
@@ -92,12 +92,13 @@ def main(argv=None):
     for n, attempt in enumerate(plan.attempts, 1):
         print(f'{n:03d}. {attempt.case_id} v{attempt.case_version} | {attempt.language} | {attempt.strategy} | {attempt.request.model} | {attempt.template_id} v{attempt.template_version} | benchmark v{attempt.benchmark_version}')
     if args.verification_model is None:
-        print('Finish-reason verification reserve: unknown model; one additional request is required.')
+        print('Hypothetical additional finish-reason verification reserve: unknown model; the one-request reserve cannot be allocated.')
     else:
         selected = args.model_a.strip() if args.verification_model == 'a' else args.model_b.strip()
-        print(f'Finish-reason verification reserve: one additional request for {selected} before the pilot.')
+        print(f'Hypothetical additional finish-reason verification reserve: one request for {selected}.')
     print('Quota observations:', '; '.join(issues) if issues else 'supplied remaining request counts cover the matrix and reserved verification call, subject to independent verification and concurrent use.')
-    print('BLOCKED: free billing, current request and token quotas, finish-reason live check, safe pacing and continuation implementation, and explicit authorization remain required. INR 0 budget.')
+    print('STATUS: a manifest-backed paced executor exists and was offline-tested. The one-request finish-reason verification and the 144-request pilot were completed.')
+    print('BLOCKED: this dry-run command cannot execute requests. Any future live run requires independently checked current free access and request and token quotas, plus explicit authorization. INR 0 budget remains binding.')
     return 0
 
 

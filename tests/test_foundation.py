@@ -1,4 +1,4 @@
-"""Checks for the documented, implementation-free repository foundation."""
+"""Checks for the documented repository foundation."""
 
 import unittest
 from pathlib import Path
@@ -19,7 +19,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_readme_describes_current_scope(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("No benchmark, model integration", readme)
+        self.assertIn("local Streamlit results dashboard", readme)
         self.assertIn("unittest discover -s tests -v", readme)
 
 

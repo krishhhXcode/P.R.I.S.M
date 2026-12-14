@@ -67,10 +67,11 @@ The benchmark contains only 12 cases and one repetition. Instructions vary while
 
 ## Reproduction
 
-From the repository root, using Python and the unchanged saved database and benchmark files:
+The source SQLite database and its raw records are not distributed in the repository. Independent recomputation requires access to the original saved database and evaluation batch, plus the matching unchanged benchmark file. From the repository root, after the README setup, use the following commands with that database available at the indicated path. The output is written separately from the published summary and may overwrite an earlier file at the same output path:
 
 ```powershell
-.\.venv\Scripts\python.exe -m prism.pilot_analysis --database prism_m6_full_pilot.sqlite3 --run-id 7c32ecbdb06c4d5898084930e9e895b4 --batch-id f29f6f106546499da01991891520d3b3 --output docs/pilot_summary.json
+.\.venv\Scripts\python.exe -m prism.pilot_analysis --database prism_m6_full_pilot.sqlite3 --run-id 7c32ecbdb06c4d5898084930e9e895b4 --batch-id f29f6f106546499da01991891520d3b3 --output results/pilot_summary.reproduced.json
+(Get-FileHash -Algorithm SHA256 docs/pilot_summary.json).Hash -eq (Get-FileHash -Algorithm SHA256 results/pilot_summary.reproduced.json).Hash
 ```
 
-The command opens SQLite read-only, selects the named batch, checks matrix and version labels, compares saved evaluation outcomes with the current deterministic rule, and writes aggregate JSON. It does not make model calls. A nonzero exit indicates a detected discrepancy or an error; investigate rather than silently excluding records. It does not reproduce the raw-response observations independently of the saved database and benchmark, and it cannot prove historical content integrity without a recorded hash. Do not commit the database, credentials, virtual environment or raw exports.
+The command opens SQLite read-only, selects the named batch, checks matrix and version labels, compares saved evaluation outcomes with the current deterministic rule, and writes aggregate JSON. It does not make model calls. A nonzero exit indicates a detected discrepancy or an error; investigate rather than silently excluding records. The hash comparison returns `True` for a byte-identical reproduction; check the command exit status before interpreting it. It cannot reproduce the observations without the saved database and benchmark or prove historical content integrity without a recorded hash. Do not commit the database, credentials, virtual environment or raw exports.
