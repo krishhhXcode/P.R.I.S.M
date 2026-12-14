@@ -27,3 +27,7 @@ Accept the reviewed cases and templates as version 1.0 for the limited pilot, ba
 ## 2026-12-14 — Offline Groq adapter
 
 Implement the Groq chat-completions API with the standard library and configurable model identifiers. Two candidate models may use one adapter. Account billing, live access and a separately authorized small smoke test remain unverified. The budget is ₹0; no automatic retry or paid fallback is enabled.
+
+## 2026-12-14 — Reported Groq connectivity and M2 completion
+
+Record Krish’s reported $0 Free plan and one status-only successful connectivity test per candidate model following the User-Agent fix. Earlier requests encountered Cloudflare 1010. The tests did not capture response text, usage, actual costs or timings and are not benchmark evidence. M2 meets its provider and response-record criteria; durable experiment history belongs to M3. The ₹0 budget remains binding, and provider limits may change.

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import time
 from collections.abc import Callable
 from http.client import HTTPException
@@ -23,6 +24,7 @@ class _NoRedirect(HTTPRedirectHandler):
 def _http_transport(url: str, body: bytes, api_key: str) -> tuple[int, str]:
     request = Request(url, data=body, method="POST", headers={
         "Authorization": f"Bearer {api_key}", "Content-Type": "application/json",
+        "User-Agent": "PRISM-Research-Lab/1.0",
     })
     opener = build_opener(_NoRedirect())
     try:
@@ -71,7 +73,12 @@ class GroqProvider:
         latency = (time.monotonic() - start) * 1000
         safe_raw = _safe(raw, key)
         if not 200 <= status < 300:
-            code = "authentication" if status in (401, 403) else "rate_limit" if status == 429 else "http_error"
+            cloudflare_1010 = (status == 403 and "cloudflare" in raw.lower()
+                               and re.search(r"\berror\s*(?:code\s*:?\s*)?1010\b", raw, re.IGNORECASE))
+            if cloudflare_1010:
+                code = "cloudflare_1010"
+            else:
+                code = "authentication" if status in (401, 403) else "rate_limit" if status == 429 else "http_error"
             return ProviderResponse(request, "error", None, latency, error=ProviderError(
                 code, f"Groq returned HTTP {status}.", raw_error=safe_raw))
         try:

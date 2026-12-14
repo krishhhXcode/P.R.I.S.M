@@ -3,10 +3,10 @@
 import json
 import unittest
 from http.client import HTTPException, IncompleteRead
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from urllib.error import URLError
 
-from prism.groq_provider import GroqProvider, URL
+from prism.groq_provider import GroqProvider, URL, _http_transport
 from prism.providers import ProviderRequest
 
 
@@ -32,6 +32,40 @@ class GroqProviderTests(unittest.TestCase):
         self.assertEqual(calls[0][0], URL)
         self.assertEqual(calls[0][1], {"model": "configured-model", "messages": [{"role": "user", "content": "prompt"}], "temperature": 0.5, "max_completion_tokens": 20})
         self.assertEqual(len(calls), 1)
+
+    def test_http_transport_sends_identification_and_header_only_credential(self):
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = b"{}"
+        opener = MagicMock()
+        opener.open.return_value.__enter__.return_value = response
+        body = b'{"model":"test"}'
+        with patch("prism.groq_provider.build_opener", return_value=opener) as build:
+            self.assertEqual(_http_transport(URL, body, "mock-secret"), (200, "{}"))
+        request = opener.open.call_args.args[0]
+        headers = {key.lower(): value for key, value in request.header_items()}
+        self.assertEqual(headers["user-agent"], "PRISM-Research-Lab/1.0")
+        self.assertEqual(headers["authorization"], "Bearer mock-secret")
+        self.assertNotIn(b"mock-secret", request.data)
+        self.assertNotIn("mock-secret", request.full_url)
+        self.assertEqual([key for key, value in headers.items() if "mock-secret" in value], ["authorization"])
+        self.assertEqual(opener.open.call_count, 1)
+        handler = build.call_args.args[0]
+        self.assertIsNone(handler.redirect_request(None, None, 302, "", {}, "https://example.invalid"))
+
+    def test_cloudflare_1010_is_distinct_and_redacted(self):
+        body = "<title>Access denied | Cloudflare</title><span>Error 1010</span> mock-secret"
+        calls = []
+        def transport(*args):
+            calls.append(1)
+            return 403, body
+        result = GroqProvider(transport=transport).generate(self.request)
+        self.assertEqual(result.error.code, "cloudflare_1010")
+        self.assertNotIn("mock-secret", result.error.raw_error)
+        self.assertIn("[REDACTED]", result.error.raw_error)
+        self.assertEqual(len(calls), 1)
+        generic = GroqProvider(transport=lambda *_: (403, "Cloudflare denied request")).generate(self.request)
+        self.assertEqual(generic.error.code, "authentication")
 
     def test_missing_usage_remains_missing(self):
         provider = GroqProvider(transport=lambda *_: (200, '{"choices":[{"message":{"content":"ok"}}]}'))

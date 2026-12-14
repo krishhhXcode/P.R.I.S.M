@@ -4,7 +4,7 @@ P.R.I.S.M. is a planned local research platform for studying how instruction lan
 
 ## Current status
 
-M0 establishes documentation, a local repository and a lightweight foundation check. No benchmark, model integration, experiment runner, evaluation engine or dashboard has been implemented as a production component. M1 cases and templates under `data/` are accepted for a small pilot following the reported review. M2 includes an offline-tested Groq adapter and fake provider; fake outputs are not experimental results. Live access, billing status and model availability remain unverified.
+M0 establishes documentation, a local repository and a lightweight foundation check. No benchmark, model integration, experiment runner, evaluation engine or dashboard has been implemented as a production component. M1 cases and templates under `data/` are accepted for a small pilot following the reported review. M2 is complete for provider integration: Krish reported successful status-only connectivity tests for both candidate Groq models after the User-Agent fix. Fake outputs are not experimental results; future access and limits may change. Durable experiment history belongs to M3.
 
 ## Local setup (Windows PowerShell)
 
@@ -21,10 +21,10 @@ Using the virtual environment's Python directly avoids requiring activation. `re
 
 ## Offline provider foundation
 
-`prism.providers` defines validated request, response, usage and error records, a `Provider` protocol, and `FakeProvider`. Requests carry the prompt, configurable provider and model identifiers, and scalar settings; responses retain the request, raw text, latency, optional usage and error details. The fake returns configured, explicitly simulated text and latency, without making network calls. Its output is for development only and is not an experimental result. A Groq chat-completions adapter is implemented using the Python standard library and offline mock tests; no live call has been made.
+`prism.providers` defines validated request, response, usage and error records, a `Provider` protocol, and `FakeProvider`. Requests carry the prompt, configurable provider and model identifiers, and scalar settings; responses retain the request, raw text, latency, optional usage and error details. The fake returns configured, explicitly simulated text and latency, without making network calls. Its output is for development only and is not an experimental result. A Groq chat-completions adapter is implemented using the Python standard library and offline mock tests; Krish reported a manual status-only connectivity test for each candidate model.
 
 ## Groq adapter status
 
 `prism.groq_provider.GroqProvider` reads `GROQ_API_KEY` from the process environment and accepts a `ProviderRequest` with provider `groq` and a caller-supplied model ID. Supported scalar settings are `temperature`, `top_p`, `max_completion_tokens`, and `seed`; individual model support is unverified. Do not put a key in source, command history, test fixtures, or tracked files. The `.env` files are ignored but are not automatically loaded. No additional Python dependency is needed. If a response or error contains the exact API key, that substring is redacted before it enters a response record; otherwise returned model text is preserved.
 
-The budget is ₹0. No live call or smoke test is authorized by this setup. M2 remains in progress until account billing status and access to both candidate models are verified and a small smoke test is separately authorized and completed without exceeding the budget. No payment setup or paid fallback is included. The adapter has no automatic retries. `temperature=0` is converted by Groq to a very small positive value according to its compatibility documentation.
+The budget is ₹0. Krish reported the $0 Free plan as current and a successful status-only connectivity test for each candidate model. The response text, usage, actual costs and timings were not captured; no benchmark was run. M2 is complete for its stated criteria, and durable experiment history belongs to M3. This setup does not itself authorize future live calls or smoke tests. No payment setup or paid fallback is included. The adapter has no automatic retries. `temperature=0` is converted by Groq to a very small positive value according to its compatibility documentation.
