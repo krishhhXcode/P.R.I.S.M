@@ -24,3 +24,4 @@
 - Tightened full-pilot dry-run caps and verification-call quota reserve; preserved Groq finish reason and usage for missing or non-text content errors.
 - Added an offline-tested full-pilot manifest executor with caps, pacing, stop-on-error and explicit no-retry continuation; no full pilot was run.
 - Corrected full-pilot model configuration and continuation reporting, added exception latency and distinct outcome codes, and expanded offline tests.
+- Recorded the reported one-request live finish-reason verification; the full pilot remains unexecuted.

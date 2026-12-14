@@ -19,3 +19,5 @@ Retain raw prompts and responses, request outcomes, errors, latency, configurati
 A 12-case pilot is small and requires manual review; language variants can still differ in nuance, model and provider behavior can change, and latency or usage may be unavailable or environment-dependent. Findings are exploratory and do not prove that one model is universally better.
 
 The reported `m6_smoke_test` produced six successful attempts, six format-valid and correct evaluations, and usage for all six. In the GPT OSS Hindi/structured QA attempt, output usage was 256 tokens at a 256-token maximum; its answer was correct but its finish reason was not recorded, so truncation cannot be determined. This unbalanced pipeline check is not the full pilot or a model comparison, and no cost is inferred.
+
+A separate one-request finish-reason verification to `openai/gpt-oss-20b` was reported successful; the saved record contains `finish_reason=stop`, 180 input tokens, 82 output tokens and `simulated=0`. This verification is not part of the full pilot. No cost is inferred; the ₹0 budget remains binding.
