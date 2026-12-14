@@ -79,3 +79,7 @@ Flag initial pilot caps outside exactly 144 total and 72 per model, or above the
 ## 2026-12-14 — Full-pilot executor foundation
 
 Add a sequential executor that commits the complete unique manifest, requires explicit caps and free/quota/finish-check attestations, enforces global monotonic pacing, stops on errors and skips all previously started items on explicit continuation. There is no retry feature. Concurrent sessions are guarded by a lock file and durable database lease; stale locks require manual review. The executor is offline-tested and the full pilot remains unexecuted.
+
+## 2026-12-14 — Offline pilot analysis
+
+Analyze the existing pilot run and one saved evaluation batch read-only; preserve attempts and evaluations, report denominators and discrepancies, and keep raw prompts and responses out of the generated aggregate files. Version labels do not verify historical file hashes. M6 remains in review pending independent checking.

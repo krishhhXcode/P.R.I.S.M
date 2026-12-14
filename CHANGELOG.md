@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Corrected the pilot analysis review findings, protected input files from output overwrites, and reproduced the aggregate summary; M6 execution and offline analysis are complete with documented limitations.
+
 - Established the local repository foundation, canonical project documents, safe configuration placeholder and ignore rules.
 - Added a lightweight standard-library verification of required foundation files and documentation consistency. No experimental platform components or results are included.
 
@@ -25,3 +27,4 @@
 - Added an offline-tested full-pilot manifest executor with caps, pacing, stop-on-error and explicit no-retry continuation; no full pilot was run.
 - Corrected full-pilot model configuration and continuation reporting, added exception latency and distinct outcome codes, and expanded offline tests.
 - Recorded the reported one-request live finish-reason verification; the full pilot remains unexecuted.
+- Added read-only analysis and aggregate tables for the saved 144-request pilot; findings remain in review pending independent checking.

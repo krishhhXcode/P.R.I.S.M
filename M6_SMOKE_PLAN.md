@@ -1,6 +1,6 @@
 # M6 six-request smoke-test plan
 
-Status: a six-request real pipeline smoke test has been reported; the full pilot has not been run. This smoke test checks the pipeline; it is not a representative benchmark or evidence of model performance. The hard budget is ₹0.
+Status: a six-request real pipeline smoke test has been reported; the full pilot was subsequently run and its offline analysis remains in review. This smoke test checks the pipeline; it is not a representative benchmark or evidence of model performance. The hard budget is ₹0.
 
 ## Exact planned matrix
 

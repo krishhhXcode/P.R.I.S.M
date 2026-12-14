@@ -1,0 +1,1388 @@
+{
+  "run_id": "7c32ecbdb06c4d5898084930e9e895b4",
+  "batch_id": "f29f6f106546499da01991891520d3b3",
+  "purpose": "m6_full_pilot",
+  "configuration": {
+    "benchmark_schema_version": "1.0",
+    "case_versions": [
+      "1.0"
+    ],
+    "template_versions": [
+      "1.0"
+    ],
+    "template_ids": [
+      "en-direct-v1",
+      "en-structured-v1",
+      "hi-direct-v1",
+      "hi-structured-v1",
+      "hinglish-direct-v1",
+      "hinglish-structured-v1"
+    ],
+    "models": [
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.8-27b"
+    ],
+    "settings": [
+      "{\"max_completion_tokens\": 256}"
+    ],
+    "scoring_rules": [
+      "json_answer_exact_v1"
+    ],
+    "provider": [
+      "groq"
+    ],
+    "simulated_counts": {
+      "0": 144
+    },
+    "first_attempt_utc": "2026-12-14T13:28:14.744651+00:00",
+    "last_attempt_utc": "2026-12-14T13:44:57.700113+00:00"
+  },
+  "validation": {
+    "planned_manifest_rows": 144,
+    "attempt_rows": 144,
+    "evaluation_rows": 144,
+    "unique_manifest_combinations": 144,
+    "unique_attempt_combinations": 144,
+    "manifest_status": {
+      "success": 144
+    },
+    "discrepancies": []
+  },
+  "overall": {
+    "attempts": 144,
+    "provider_success": 144,
+    "provider_failures": 0,
+    "usage_reported": 144,
+    "usage_missing_or_unknown": 0,
+    "evaluated": 144,
+    "scored": 144,
+    "correct": 135,
+    "format_assessed": 144,
+    "format_valid": 136,
+    "strict_json_parse_assessed": 144,
+    "strict_json_parse_valid": 136,
+    "strict_json_parse_invalid": 8,
+    "empty_response": 6,
+    "missing_response": 0,
+    "unscorable": 0,
+    "missing_evaluation": 0,
+    "evaluation_status": {
+      "correct": 135,
+      "invalid_json": 8,
+      "wrong_answer": 1
+    },
+    "finish_reasons": {
+      "length": 5,
+      "stop": 139
+    },
+    "input_tokens": {
+      "available": 144,
+      "missing": 0,
+      "invalid": 0,
+      "sum": 29602,
+      "mean": 205.56944444444446,
+      "median": 211.5,
+      "min": 118,
+      "max": 280
+    },
+    "output_tokens": {
+      "available": 144,
+      "missing": 0,
+      "invalid": 0,
+      "sum": 9371,
+      "mean": 65.07638888888889,
+      "median": 32.5,
+      "min": 7,
+      "max": 256
+    },
+    "latency_ms": {
+      "available": 144,
+      "missing": 0,
+      "invalid": 0,
+      "sum": 61191.50240009185,
+      "mean": 424.94098888952675,
+      "median": 379.05440002214164,
+      "min": 181.84470001142472,
+      "max": 927.519700024277
+    }
+  },
+  "tables": {
+    "model": [
+      {
+        "model": "openai/gpt-oss-20b",
+        "attempts": 72,
+        "provider_success": 72,
+        "provider_failures": 0,
+        "usage_reported": 72,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 72,
+        "scored": 72,
+        "correct": 64,
+        "format_assessed": 72,
+        "format_valid": 65,
+        "strict_json_parse_assessed": 72,
+        "strict_json_parse_valid": 65,
+        "strict_json_parse_invalid": 7,
+        "empty_response": 6,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 64,
+          "invalid_json": 7,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "length": 5,
+          "stop": 67
+        },
+        "input_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 15956,
+          "mean": 221.61111111111111,
+          "median": 220.0,
+          "min": 173,
+          "max": 262
+        },
+        "output_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 8564,
+          "mean": 118.94444444444444,
+          "median": 103.0,
+          "min": 49,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 42230.78090022318,
+          "mean": 586.5386236142108,
+          "median": 581.9793000409845,
+          "min": 273.89620000030845,
+          "max": 927.519700024277
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "attempts": 72,
+        "provider_success": 72,
+        "provider_failures": 0,
+        "usage_reported": 72,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 72,
+        "scored": 72,
+        "correct": 71,
+        "format_assessed": 72,
+        "format_valid": 71,
+        "strict_json_parse_assessed": 72,
+        "strict_json_parse_valid": 71,
+        "strict_json_parse_invalid": 1,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 71,
+          "invalid_json": 1
+        },
+        "finish_reasons": {
+          "stop": 72
+        },
+        "input_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 13646,
+          "mean": 189.52777777777777,
+          "median": 189.5,
+          "min": 118,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 807,
+          "mean": 11.208333333333334,
+          "median": 12.0,
+          "min": 7,
+          "max": 16
+        },
+        "latency_ms": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 18960.72149986867,
+          "mean": 263.3433541648426,
+          "median": 236.63790000136942,
+          "min": 181.84470001142472,
+          "max": 705.6607999838889
+        }
+      }
+    ],
+    "language": [
+      {
+        "language": "en",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 45,
+        "format_assessed": 48,
+        "format_valid": 45,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 45,
+        "strict_json_parse_invalid": 3,
+        "empty_response": 2,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 45,
+          "invalid_json": 3
+        },
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 7946,
+          "mean": 165.54166666666666,
+          "median": 170.0,
+          "min": 118,
+          "max": 213
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 2257,
+          "mean": 47.020833333333336,
+          "median": 31.0,
+          "min": 7,
+          "max": 126
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 19436.720800003968,
+          "mean": 404.931683333416,
+          "median": 390.51585001288913,
+          "min": 181.84470001142472,
+          "max": 676.8836000119336
+        }
+      },
+      {
+        "language": "hi",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 42,
+        "format_assessed": 48,
+        "format_valid": 43,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 43,
+        "strict_json_parse_invalid": 5,
+        "empty_response": 4,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 42,
+          "invalid_json": 5,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "length": 5,
+          "stop": 43
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 11490,
+          "mean": 239.375,
+          "median": 239.5,
+          "min": 209,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3729,
+          "mean": 77.6875,
+          "median": 39.0,
+          "min": 7,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 21252.180199953727,
+          "mean": 442.7537541657027,
+          "median": 368.8714499876369,
+          "min": 207.47449999907985,
+          "max": 794.3019999656826
+        }
+      },
+      {
+        "language": "hinglish",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 48,
+        "format_assessed": 48,
+        "format_valid": 48,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 48,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 48
+        },
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 10166,
+          "mean": 211.79166666666666,
+          "median": 213.0,
+          "min": 159,
+          "max": 262
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3385,
+          "mean": 70.52083333333333,
+          "median": 37.0,
+          "min": 7,
+          "max": 237
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 20502.601400134154,
+          "mean": 427.1375291694615,
+          "median": 378.58769999002106,
+          "min": 195.6616000388749,
+          "max": 927.519700024277
+        }
+      }
+    ],
+    "strategy": [
+      {
+        "strategy": "direct",
+        "attempts": 72,
+        "provider_success": 72,
+        "provider_failures": 0,
+        "usage_reported": 72,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 72,
+        "scored": 72,
+        "correct": 69,
+        "format_assessed": 72,
+        "format_valid": 69,
+        "strict_json_parse_assessed": 72,
+        "strict_json_parse_valid": 69,
+        "strict_json_parse_invalid": 3,
+        "empty_response": 3,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 69,
+          "invalid_json": 3
+        },
+        "finish_reasons": {
+          "length": 2,
+          "stop": 70
+        },
+        "input_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 13559,
+          "mean": 188.31944444444446,
+          "median": 198.5,
+          "min": 118,
+          "max": 235
+        },
+        "output_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4521,
+          "mean": 62.791666666666664,
+          "median": 32.5,
+          "min": 7,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 29925.77580019133,
+          "mean": 415.6357750026574,
+          "median": 356.57399997580796,
+          "min": 184.5515999593772,
+          "max": 927.519700024277
+        }
+      },
+      {
+        "strategy": "structured",
+        "attempts": 72,
+        "provider_success": 72,
+        "provider_failures": 0,
+        "usage_reported": 72,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 72,
+        "scored": 72,
+        "correct": 66,
+        "format_assessed": 72,
+        "format_valid": 67,
+        "strict_json_parse_assessed": 72,
+        "strict_json_parse_valid": 67,
+        "strict_json_parse_invalid": 5,
+        "empty_response": 3,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 66,
+          "invalid_json": 5,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "length": 3,
+          "stop": 69
+        },
+        "input_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 16043,
+          "mean": 222.81944444444446,
+          "median": 232.0,
+          "min": 146,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4850,
+          "mean": 67.36111111111111,
+          "median": 32.5,
+          "min": 7,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 72,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 31265.726599900518,
+          "mean": 434.2462027763961,
+          "median": 419.4197000178974,
+          "min": 181.84470001142472,
+          "max": 794.3019999656826
+        }
+      }
+    ],
+    "category": [
+      {
+        "category": "classification",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 45,
+        "format_assessed": 48,
+        "format_valid": 45,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 45,
+        "strict_json_parse_invalid": 3,
+        "empty_response": 2,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 45,
+          "invalid_json": 3
+        },
+        "finish_reasons": {
+          "length": 1,
+          "stop": 47
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 9858,
+          "mean": 205.375,
+          "median": 212.5,
+          "min": 119,
+          "max": 268
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 2703,
+          "mean": 56.3125,
+          "median": 40.0,
+          "min": 8,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 19295.443800045177,
+          "mean": 401.9884125009412,
+          "median": 280.2155999816023,
+          "min": 202.47409999137744,
+          "max": 792.6200999645516
+        }
+      },
+      {
+        "category": "document_qa",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 47,
+        "format_assessed": 48,
+        "format_valid": 48,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 48,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 47,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "stop": 48
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 9848,
+          "mean": 205.16666666666666,
+          "median": 210.0,
+          "min": 118,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3013,
+          "mean": 62.770833333333336,
+          "median": 32.5,
+          "min": 7,
+          "max": 237
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 19812.3073001625,
+          "mean": 412.75640208671877,
+          "median": 376.3598999939859,
+          "min": 186.55240000225604,
+          "max": 751.158100028988
+        }
+      },
+      {
+        "category": "structured_information_extraction",
+        "attempts": 48,
+        "provider_success": 48,
+        "provider_failures": 0,
+        "usage_reported": 48,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 48,
+        "scored": 48,
+        "correct": 43,
+        "format_assessed": 48,
+        "format_valid": 43,
+        "strict_json_parse_assessed": 48,
+        "strict_json_parse_valid": 43,
+        "strict_json_parse_invalid": 5,
+        "empty_response": 4,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 43,
+          "invalid_json": 5
+        },
+        "finish_reasons": {
+          "length": 4,
+          "stop": 44
+        },
+        "input_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 9896,
+          "mean": 206.16666666666666,
+          "median": 214.5,
+          "min": 121,
+          "max": 276
+        },
+        "output_tokens": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3655,
+          "mean": 76.14583333333333,
+          "median": 32.0,
+          "min": 7,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 48,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 22083.75129988417,
+          "mean": 460.07815208092023,
+          "median": 507.07895000232384,
+          "min": 181.84470001142472,
+          "max": 927.519700024277
+        }
+      }
+    ],
+    "model_by_language": [
+      {
+        "model": "openai/gpt-oss-20b",
+        "language": "en",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 22,
+        "format_assessed": 24,
+        "format_valid": 22,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 22,
+        "strict_json_parse_invalid": 2,
+        "empty_response": 2,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 22,
+          "invalid_json": 2
+        },
+        "finish_reasons": {
+          "stop": 24
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4604,
+          "mean": 191.83333333333334,
+          "median": 193.0,
+          "min": 173,
+          "max": 213
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 2038,
+          "mean": 84.91666666666667,
+          "median": 80.0,
+          "min": 49,
+          "max": 126
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 13279.250700201374,
+          "mean": 553.3021125083906,
+          "median": 581.9793000409845,
+          "min": 281.17670002393425,
+          "max": 676.8836000119336
+        }
+      },
+      {
+        "model": "openai/gpt-oss-20b",
+        "language": "hi",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 18,
+        "format_assessed": 24,
+        "format_valid": 19,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 19,
+        "strict_json_parse_invalid": 5,
+        "empty_response": 4,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 18,
+          "invalid_json": 5,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "length": 5,
+          "stop": 19
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 5682,
+          "mean": 236.75,
+          "median": 236.5,
+          "min": 213,
+          "max": 260
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3420,
+          "mean": 142.5,
+          "median": 104.5,
+          "min": 62,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 14345.824200019706,
+          "mean": 597.7426750008211,
+          "median": 600.1926000171807,
+          "min": 273.89620000030845,
+          "max": 794.3019999656826
+        }
+      },
+      {
+        "model": "openai/gpt-oss-20b",
+        "language": "hinglish",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 24,
+        "format_assessed": 24,
+        "format_valid": 24,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 24,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 24
+        },
+        "finish_reasons": {
+          "stop": 24
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 5670,
+          "mean": 236.25,
+          "median": 236.0,
+          "min": 210,
+          "max": 262
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3106,
+          "mean": 129.41666666666666,
+          "median": 122.5,
+          "min": 58,
+          "max": 237
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 14605.706000002101,
+          "mean": 608.5710833334209,
+          "median": 579.8445999971591,
+          "min": 418.9931000000797,
+          "max": 927.519700024277
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "language": "en",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 23,
+        "format_assessed": 24,
+        "format_valid": 23,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 23,
+        "strict_json_parse_invalid": 1,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 23,
+          "invalid_json": 1
+        },
+        "finish_reasons": {
+          "stop": 24
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 3342,
+          "mean": 139.25,
+          "median": 142.5,
+          "min": 118,
+          "max": 167
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 219,
+          "mean": 9.125,
+          "median": 8.0,
+          "min": 7,
+          "max": 13
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 6157.470099802595,
+          "mean": 256.56125415844144,
+          "median": 224.6057999727782,
+          "min": 181.84470001142472,
+          "max": 576.8123000161722
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "language": "hi",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 24,
+        "format_assessed": 24,
+        "format_valid": 24,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 24,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 24
+        },
+        "finish_reasons": {
+          "stop": 24
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 5808,
+          "mean": 242,
+          "median": 244.5,
+          "min": 209,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 309,
+          "mean": 12.875,
+          "median": 13.0,
+          "min": 7,
+          "max": 16
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 6906.355999934021,
+          "mean": 287.7648333305842,
+          "median": 246.27259996486828,
+          "min": 207.47449999907985,
+          "max": 705.6607999838889
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "language": "hinglish",
+        "attempts": 24,
+        "provider_success": 24,
+        "provider_failures": 0,
+        "usage_reported": 24,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 24,
+        "scored": 24,
+        "correct": 24,
+        "format_assessed": 24,
+        "format_valid": 24,
+        "strict_json_parse_assessed": 24,
+        "strict_json_parse_valid": 24,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 24
+        },
+        "finish_reasons": {
+          "stop": 24
+        },
+        "input_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4496,
+          "mean": 187.33333333333334,
+          "median": 189.5,
+          "min": 159,
+          "max": 220
+        },
+        "output_tokens": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 279,
+          "mean": 11.625,
+          "median": 13.0,
+          "min": 7,
+          "max": 16
+        },
+        "latency_ms": {
+          "available": 24,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 5896.895400132053,
+          "mean": 245.7039750055022,
+          "median": 238.3257000183221,
+          "min": 195.6616000388749,
+          "max": 338.1822999799624
+        }
+      }
+    ],
+    "model_by_strategy": [
+      {
+        "model": "openai/gpt-oss-20b",
+        "strategy": "direct",
+        "attempts": 36,
+        "provider_success": 36,
+        "provider_failures": 0,
+        "usage_reported": 36,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 36,
+        "scored": 36,
+        "correct": 33,
+        "format_assessed": 36,
+        "format_valid": 33,
+        "strict_json_parse_assessed": 36,
+        "strict_json_parse_valid": 33,
+        "strict_json_parse_invalid": 3,
+        "empty_response": 3,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 33,
+          "invalid_json": 3
+        },
+        "finish_reasons": {
+          "length": 2,
+          "stop": 34
+        },
+        "input_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 7420,
+          "mean": 206.11111111111111,
+          "median": 216.0,
+          "min": 173,
+          "max": 229
+        },
+        "output_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4124,
+          "mean": 114.55555555555556,
+          "median": 96.5,
+          "min": 49,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 20980.23300030036,
+          "mean": 582.7842500083433,
+          "median": 574.9108000018168,
+          "min": 273.89620000030845,
+          "max": 927.519700024277
+        }
+      },
+      {
+        "model": "openai/gpt-oss-20b",
+        "strategy": "structured",
+        "attempts": 36,
+        "provider_success": 36,
+        "provider_failures": 0,
+        "usage_reported": 36,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 36,
+        "scored": 36,
+        "correct": 31,
+        "format_assessed": 36,
+        "format_valid": 32,
+        "strict_json_parse_assessed": 36,
+        "strict_json_parse_valid": 32,
+        "strict_json_parse_invalid": 4,
+        "empty_response": 3,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 31,
+          "invalid_json": 4,
+          "wrong_answer": 1
+        },
+        "finish_reasons": {
+          "length": 3,
+          "stop": 33
+        },
+        "input_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 8536,
+          "mean": 237.11111111111111,
+          "median": 249.5,
+          "min": 198,
+          "max": 262
+        },
+        "output_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 4440,
+          "mean": 123.33333333333333,
+          "median": 107.0,
+          "min": 49,
+          "max": 256
+        },
+        "latency_ms": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 21250.54789992282,
+          "mean": 590.2929972200784,
+          "median": 608.9693999965675,
+          "min": 281.17670002393425,
+          "max": 794.3019999656826
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "strategy": "direct",
+        "attempts": 36,
+        "provider_success": 36,
+        "provider_failures": 0,
+        "usage_reported": 36,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 36,
+        "scored": 36,
+        "correct": 36,
+        "format_assessed": 36,
+        "format_valid": 36,
+        "strict_json_parse_assessed": 36,
+        "strict_json_parse_valid": 36,
+        "strict_json_parse_invalid": 0,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 36
+        },
+        "finish_reasons": {
+          "stop": 36
+        },
+        "input_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 6139,
+          "mean": 170.52777777777777,
+          "median": 166.5,
+          "min": 118,
+          "max": 235
+        },
+        "output_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 397,
+          "mean": 11.027777777777779,
+          "median": 12.0,
+          "min": 7,
+          "max": 16
+        },
+        "latency_ms": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 8945.542799890973,
+          "mean": 248.48729999697147,
+          "median": 235.0336499803234,
+          "min": 184.5515999593772,
+          "max": 510.3499999968335
+        }
+      },
+      {
+        "model": "qwen/qwen3.8-27b",
+        "strategy": "structured",
+        "attempts": 36,
+        "provider_success": 36,
+        "provider_failures": 0,
+        "usage_reported": 36,
+        "usage_missing_or_unknown": 0,
+        "evaluated": 36,
+        "scored": 36,
+        "correct": 35,
+        "format_assessed": 36,
+        "format_valid": 35,
+        "strict_json_parse_assessed": 36,
+        "strict_json_parse_valid": 35,
+        "strict_json_parse_invalid": 1,
+        "empty_response": 0,
+        "missing_response": 0,
+        "unscorable": 0,
+        "missing_evaluation": 0,
+        "evaluation_status": {
+          "correct": 35,
+          "invalid_json": 1
+        },
+        "finish_reasons": {
+          "stop": 36
+        },
+        "input_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 7507,
+          "mean": 208.52777777777777,
+          "median": 207.5,
+          "min": 146,
+          "max": 280
+        },
+        "output_tokens": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 410,
+          "mean": 11.38888888888889,
+          "median": 12.5,
+          "min": 7,
+          "max": 16
+        },
+        "latency_ms": {
+          "available": 36,
+          "missing": 0,
+          "invalid": 0,
+          "sum": 10015.178699977696,
+          "mean": 278.1994083327138,
+          "median": 238.3257000183221,
+          "min": 181.84470001142472,
+          "max": 705.6607999838889
+        }
+      }
+    ]
+  },
+  "flagged_observations": [
+    {
+      "attempt_id": 7,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-01",
+      "language": "hi",
+      "strategy": "structured",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "length",
+      "observation": "nonempty invalid JSON fragment or text"
+    },
+    {
+      "attempt_id": 19,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-02",
+      "language": "hi",
+      "strategy": "structured",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "length",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 25,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-03",
+      "language": "en",
+      "strategy": "direct",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "stop",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 29,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-03",
+      "language": "hi",
+      "strategy": "direct",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "length",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 39,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-04",
+      "language": "en",
+      "strategy": "structured",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "stop",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 43,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "extract-04",
+      "language": "hi",
+      "strategy": "structured",
+      "evaluation_status": "correct",
+      "finish_reason": "length",
+      "observation": "exact match despite length finish reason"
+    },
+    {
+      "attempt_id": 77,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "classify-03",
+      "language": "hi",
+      "strategy": "direct",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "length",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 79,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "classify-03",
+      "language": "hi",
+      "strategy": "structured",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "stop",
+      "observation": "empty response"
+    },
+    {
+      "attempt_id": 88,
+      "model": "qwen/qwen3.8-27b",
+      "case_id": "classify-04",
+      "language": "en",
+      "strategy": "structured",
+      "evaluation_status": "invalid_json",
+      "finish_reason": "stop",
+      "observation": "nonempty invalid JSON fragment or text"
+    },
+    {
+      "attempt_id": 103,
+      "model": "openai/gpt-oss-20b",
+      "case_id": "qa-01",
+      "language": "hi",
+      "strategy": "structured",
+      "evaluation_status": "wrong_answer",
+      "finish_reason": "stop",
+      "observation": "valid JSON answer contains expected text within a longer or different string"
+    }
+  ],
+  "limitations": [
+    "Version labels are checked, but historical benchmark content hashes were not recorded.",
+    "No cost is calculated. Raw prompts and responses are excluded from this summary."
+  ]
+}

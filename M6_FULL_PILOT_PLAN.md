@@ -1,6 +1,6 @@
 # M6 full-pilot preparation
 
-**Status: offline-tested executor prepared and pending review; a separate one-request live finish-reason verification has been reported successful. The full pilot is unexecuted and M6 remains in progress.** Do not execute until the preflight checks and separate authorization below are complete. The hard budget is ₹0; no paid fallback, billing enablement or payment details are authorized.
+**Status: offline-tested executor prepared and pending review; a separate one-request live finish-reason verification has been reported successful. The full pilot has since been executed and its offline analysis remains in review.** The steps below document the preflight for any future live execution; they do not authorize a repeat. The hard budget is ₹0; no paid fallback, billing enablement or payment details are authorized.
 
 ## Matrix and offline dry run
 
