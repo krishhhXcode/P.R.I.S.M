@@ -17,3 +17,5 @@
 - Recorded the reported M4 review and temporary-copy evaluator check; added a local read-only dashboard and JSON export for review.
 - Improved dashboard error visibility, comparison counts and export context; invalid export values now produce a clear error. Project-venv setup and browser review remain pending.
 - Recorded the reported project-venv setup, 44-test review and local one-case dashboard/export check; marked M5 complete for its stated criteria.
+- Prepared a gated six-request M6 smoke-test plan and offline rehearsal; no M6 live test or full pilot was run.
+- Added M6 smoke-purpose metadata and export context, increased the completion-token maximum to 256, tightened model ID validation, and documented unavailable finish reasons.

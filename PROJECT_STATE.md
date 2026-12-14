@@ -28,4 +28,8 @@ Complete for the stated dashboard and export criteria. A read-only local Streaml
 
 Krish opened the local dashboard and downloaded JSON from a copy of the one-case smoke-test database. The master architect inspected the download and reported run and batch context, filters, and one real `extract-01` record marked format-valid and correct. No API call occurred during this dashboard check, and the original smoke database was unchanged. This one case is not a full benchmark or evidence of general model performance. Evaluation requires the matching unchanged versioned benchmark file; content hashes are not verified, and the dashboard does not calculate cost. The ₹0 budget remains binding.
 
-Next action: await the next assigned milestone task; do not run a benchmark without separate authorization.
+## M6 — pilot preparation
+
+In progress. A six-request smoke-test plan covers both candidate models in each instruction language and all language/strategy combinations using `extract-01` and `qa-03`. The plan and execution gates are documented in `M6_SMOKE_PLAN.md`; its new database records a run-specific smoke purpose and each request has a 256-token completion maximum. Provider finish reasons are not retained, so completion or truncation cannot be verified from the records. No M6 live request or full pilot has been executed. The plan is incomplete and unbalanced and cannot support model performance comparisons. The ₹0 budget is binding; current free access and quota must be verified before any separately authorized live execution.
+
+Next action: review the plan and, if separately authorized, verify current free access and quota before deciding whether to run the small smoke test.

@@ -88,9 +88,13 @@ def load_records(path, run_id, batch_id):
                 e.simulated AS evaluation_simulated FROM attempts a LEFT JOIN evaluations e
                 ON e.attempt_id=a.id AND e.run_id=a.run_id AND e.batch_id=?
                 WHERE a.run_id=? ORDER BY a.id''', (batch_id, run_id)).fetchall()
+            has_metadata = _validate(db, 'run_metadata', {'run_id', 'purpose'}, optional=True)
+            metadata = db.execute('SELECT purpose FROM run_metadata WHERE run_id=?', (run_id,)).fetchone() if has_metadata else None
+            purpose = metadata['purpose'] if metadata else None
             records = []
             for row in rows:
                 record = dict(row)
+                record['run_purpose'] = purpose
                 if record['evaluation_id'] is None:
                     record['batch_id'] = batch_id
                     record['evaluation_status'] = 'not_evaluated'
@@ -134,19 +138,22 @@ def summarize(records):
             'provenance_counts': dict(provenance)}
 
 
-def export_json(records, *, run_id, batch_id, filters):
+def export_json(records, *, run_id, batch_id, filters, purpose=None):
     """Export selected fields and explicit selection context, even for zero rows."""
     if not isinstance(run_id, str) or not run_id.strip() or not isinstance(batch_id, str) or not batch_id.strip():
         raise DashboardDataError('Export requires a valid run and evaluation batch.')
+    if purpose is not None and (not isinstance(purpose, str) or not purpose.strip()):
+        raise DashboardDataError('Export purpose must be a nonempty string or null.')
     names = {'model', 'language', 'strategy', 'case_id'}
     if not isinstance(filters, dict) or set(filters) != names or any(
             value is not None and not isinstance(value, str) for value in filters.values()):
         raise DashboardDataError('Export requires valid active filters.')
     summarize(records)
-    if any(row.get('run_id') != run_id or row.get('batch_id') != batch_id for row in records):
+    if any(row.get('run_id') != run_id or row.get('batch_id') != batch_id
+           or row.get('run_purpose') != purpose for row in records):
         raise DashboardDataError('Export records do not match the selected run and batch.')
     try:
-        return json.dumps({'run_id': run_id, 'batch_id': batch_id, 'filters': filters,
+        return json.dumps({'run_id': run_id, 'batch_id': batch_id, 'purpose': purpose, 'filters': filters,
                            'records': records}, ensure_ascii=False, indent=2, allow_nan=False)
     except (ValueError, TypeError, OverflowError, RecursionError) as exc:
         raise DashboardDataError('Cannot export records: data contains non-finite or unsupported values.') from exc

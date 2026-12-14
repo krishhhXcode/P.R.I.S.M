@@ -55,3 +55,11 @@ Mark M4 complete for the stated evaluator criteria based on the reported 36-test
 ## 2026-12-14 — M5 verification and completion
 
 Mark M5 complete for its stated dashboard and export criteria following the reported project-venv installation, 44-test master review, local dashboard check and inspection of a one-case export. The check made no API call and did not change the original smoke database. One case is not evidence of general model performance. Benchmark content hashes remain unverified and the dashboard does not calculate cost.
+
+## 2026-12-14 — M6 smoke-test preparation
+
+Prepare six selected requests covering two models, three languages, both strategies, an answerable extraction and an unanswerable QA case. This incomplete matrix is for pipeline verification only. Require an explicit request limit, new database, and operator attestations of current free access and sufficient quota for any separately authorized real execution. The ₹0 budget remains binding; no automatic quota or billing verification is claimed.
+
+## 2026-12-14 — M6 purpose and completion limits
+
+Store the smoke purpose per run in a metadata table created only in a new empty database; do not migrate prior databases, whose purpose remains unknown. Include the purpose in dashboard exports. Use a 256-token completion maximum per request, not a usage prediction. Existing provider and attempt records do not retain finish reasons; do not infer normal completion or absence of truncation from success status.

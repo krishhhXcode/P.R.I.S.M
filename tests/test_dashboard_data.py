@@ -100,7 +100,7 @@ class DashboardTests(unittest.TestCase):
         filters = {'model': 'missing', 'language': None, 'strategy': 'direct', 'case_id': None}
         rows = filter_records(load_records(self.path, run_id, batch), **filters)
         exported = json.loads(export_json(rows, run_id=run_id, batch_id=batch, filters=filters))
-        self.assertEqual(exported, {'run_id': run_id, 'batch_id': batch, 'filters': filters, 'records': []})
+        self.assertEqual(exported, {'run_id': run_id, 'batch_id': batch, 'purpose': None, 'filters': filters, 'records': []})
         with self.assertRaises(DashboardDataError):
             export_json(load_records(self.path, run_id, other), run_id=run_id, batch_id=batch, filters=FILTERS)
 

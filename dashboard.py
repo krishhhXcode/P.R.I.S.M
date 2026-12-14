@@ -22,6 +22,8 @@ try:
         st.stop()
     batch_id = st.selectbox('Evaluation batch', [row['batch_id'] for row in batches])
     records = load_records(path.strip(), run_id, batch_id)
+    purpose = records[0]['run_purpose'] if records else None
+    st.text('Run purpose: ' + (purpose if purpose is not None else 'unknown (not recorded)'))
     selections = {}
     cols = st.columns(4)
     for col, (field, label) in zip(cols, [('model', 'Model'), ('language', 'Language'),
@@ -56,7 +58,7 @@ try:
                            'simulated': counts['provenance_counts']['simulated'],
                            'real': counts['provenance_counts']['real'], 'unknown': counts['provenance_counts']['unknown']})
     st.dataframe(comparison, hide_index=True)
-    st.download_button('Download selected records as JSON', export_json(filtered, run_id=run_id, batch_id=batch_id, filters=selections),
+    st.download_button('Download selected records as JSON', export_json(filtered, run_id=run_id, batch_id=batch_id, filters=selections, purpose=purpose),
                        file_name='prism-selected-records.json', mime='application/json')
     for row in filtered:
         with st.expander(f"Attempt {row['id']} — {row['model']} / {row['case_id']} / {row['language']} / {row['strategy']}"):

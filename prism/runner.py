@@ -120,7 +120,7 @@ _SCHEMA = '''CREATE TABLE IF NOT EXISTS attempts (
 
 
 def run_experiment(plan: ExperimentPlan, database: str | Path, *, request_limit: int,
-                   provider: Provider | None = None) -> str:
+                   provider: Provider | None = None, purpose: str | None = None) -> str:
     """Execute sequentially with a hard limit and independently committed attempts.
 
     Defaults to FakeProvider only for fake plans. Real providers require explicit
@@ -146,8 +146,15 @@ def run_experiment(plan: ExperimentPlan, database: str | Path, *, request_limit:
             raise ValueError('groq plans require GroqProvider')
     elif name != 'fake':
         raise ValueError('unsupported provider')
+    if purpose is not None and (not isinstance(purpose, str) or not purpose.strip()):
+        raise ValueError('purpose must be a nonempty string or None')
     run_id = uuid.uuid4().hex
     with closing(sqlite3.connect(str(database))) as db:
+        if purpose is not None:
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' LIMIT 1").fetchone():
+                raise ValueError('run purpose requires a new, empty database; no migration is performed')
+            db.execute('CREATE TABLE run_metadata (run_id TEXT PRIMARY KEY, purpose TEXT NOT NULL)')
+            db.execute('INSERT INTO run_metadata (run_id, purpose) VALUES (?, ?)', (run_id, purpose))
         db.execute(_SCHEMA)
         db.commit()
         for attempt in plan.attempts:
