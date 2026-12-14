@@ -67,3 +67,11 @@ Store the smoke purpose per run in a metadata table created only in a new empty 
 ## 2026-12-14 — Finish-reason recording
 
 Record provider finish reasons for future responses in new attempt tables and expose them in dashboard exports; unknown remains null. Read older databases without inventing reasons and refuse new attempts in their legacy schema until a separately reviewed migration. The six-request smoke result is an unbalanced pipeline check, not a full-pilot comparison.
+
+## 2026-12-14 — Full-pilot dry run only
+
+Prepare a 144-request matrix, with 72 requests per model, but do not use the current runner for the full pilot: enforced pacing, a durable planned-item manifest and safe continuation remain unimplemented. Operator-supplied quota assumptions are not verified and never authorize execution. A separate finish-reason live check, free access and quota verification, and explicit authorization are required.
+
+## 2026-12-14 — Verification quota reserve and missing Groq content
+
+Flag initial pilot caps outside exactly 144 total and 72 per model, or above the supplied per-model daily limit. Treat the separately authorized verification call as an extra request for a named model; if its model is unknown, quota sufficiency remains unknown. Preserve valid usage and finish reason when non-text response content is an error. These are offline preparation rules, not authorization or verified quota.

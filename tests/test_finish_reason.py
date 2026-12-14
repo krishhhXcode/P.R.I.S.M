@@ -56,6 +56,30 @@ class FinishReasonTests(unittest.TestCase):
         self.assertIsNone(result.finish_reason)
         self.assertIsNone(result.usage)
 
+    def test_non_text_content_preserves_finish_and_usage_with_redaction(self):
+        for index, content in enumerate((None, {'text': 'not a string'}, 3)):
+            with self.subTest(content=content):
+                calls = []
+                def transport(*args):
+                    calls.append(1)
+                    return 200, json.dumps({'choices': [{'message': {'content': content, 'detail': 'fake-key'},
+                                                        'finish_reason': 'length'}],
+                                            'usage': {'prompt_tokens': 12, 'completion_tokens': 256}})
+                database = Path(self.temp.name) / f'missing-{index}.sqlite3'
+                with patch('prism.groq_provider.os.environ.get', return_value='fake-key'):
+                    run_id = run_experiment(self.plan(count=1), database, request_limit=1,
+                                            provider=GroqProvider(transport=transport))
+                self.assertEqual(len(calls), 1)
+                row = inspect_attempts(database, run_id)[0]
+                self.assertEqual((row['status'], row['error_code'], row['raw_response']),
+                                 ('error', 'missing_content', None))
+                self.assertEqual((row['finish_reason'], row['usage_present'], row['input_tokens'], row['output_tokens']),
+                                 ('length', 1, 12, 256))
+                self.assertNotIn('fake-key', row['raw_error'])
+                self.assertIn('[REDACTED]', row['raw_error'])
+                results = evaluate_run(database, run_id)
+                self.assertEqual((results[0]['status'], results[0]['correct']), ('provider_failure', None))
+
     def test_old_database_is_readable_but_refuses_new_writes(self):
         old_schema = _SCHEMA.replace('simulated INTEGER, finish_reason TEXT', 'simulated INTEGER')
         with closing(sqlite3.connect(self.database)) as db:

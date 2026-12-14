@@ -81,14 +81,13 @@ class GroqProvider:
                 code = "authentication" if status in (401, 403) else "rate_limit" if status == 429 else "http_error"
             return ProviderResponse(request, "error", None, latency, error=ProviderError(
                 code, f"Groq returned HTTP {status}.", raw_error=safe_raw))
+        usage = None
+        finish_reason = None
         try:
             data = json.loads(raw)
             choice = data["choices"][0]
-            text = choice["message"]["content"]
             reported_finish = choice.get("finish_reason")
             finish_reason = _safe(reported_finish, key) if isinstance(reported_finish, str) and reported_finish.strip() else None
-            if not isinstance(text, str):
-                raise ValueError("message content is not text")
             raw_usage = data.get("usage")
             if raw_usage is None:
                 usage = None
@@ -97,7 +96,11 @@ class GroqProvider:
                                    output_tokens=raw_usage.get("completion_tokens"))
             else:
                 raise ValueError("usage is not an object")
+            text = choice["message"]["content"]
         except (ValueError, TypeError, KeyError, IndexError, AttributeError):
-            return ProviderResponse(request, "error", None, latency, error=ProviderError(
-                "malformed_response", "Groq returned an invalid chat-completion response.", raw_error=safe_raw))
+            return ProviderResponse(request, "error", None, latency, usage=usage, finish_reason=finish_reason,
+                error=ProviderError("malformed_response", "Groq returned an invalid chat-completion response.", raw_error=safe_raw))
+        if not isinstance(text, str):
+            return ProviderResponse(request, "error", None, latency, usage=usage, finish_reason=finish_reason,
+                error=ProviderError("missing_content", "Groq returned missing or non-text message content.", raw_error=safe_raw))
         return ProviderResponse(request, "success", _safe(text, key), latency, usage=usage, finish_reason=finish_reason)

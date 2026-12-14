@@ -20,3 +20,5 @@
 - Prepared a gated six-request M6 smoke-test plan and offline rehearsal; no M6 live test or full pilot was run.
 - Added M6 smoke-purpose metadata and export context, increased the completion-token maximum to 256, tightened model ID validation, and documented unavailable finish reasons.
 - Recorded the reported six-request M6 smoke outcome and added finish-reason capture for future attempts; historical databases are not migrated.
+- Prepared an offline full-pilot dry run and documented the pacing, quota and safe continuation controls required before any live run.
+- Tightened full-pilot dry-run caps and verification-call quota reserve; preserved Groq finish reason and usage for missing or non-text content errors.
