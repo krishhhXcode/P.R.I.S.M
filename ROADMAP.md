@@ -1,8 +1,8 @@
 # Roadmap
 
 - **M0 — Foundation:** repository and canonical documentation exist; local setup and foundation checks pass; secrets and generated data are excluded.
-- **M1 — Benchmark and prompt templates:** 12 versioned cases across the three selected categories and six language/strategy templates pass offline validation and human review for equivalence, correctness and ambiguity. Until that review, M1 remains in review.
-- **M2 — Provider integration and response recording:** configurable adapters record model settings, raw responses, errors, latency and available usage without hard-coded credentials; adapter tests pass.
+- **M1 — Benchmark and prompt templates:** 12 versioned cases across the three selected categories and six language/strategy templates pass offline validation and human review for equivalence, correctness and ambiguity. Accepted for the small pilot following the reported review, subject to the documented limitations.
+- **M2 — Provider integration and response recording:** two suitable real model integrations are selected, verified and tested; configurable adapters capture model settings, raw responses, errors, latency and available usage without hard-coded credentials. An offline fake foundation exists; M2 remains in progress.
 - **M3 — Experiment runner:** configurable, traceable runs persist cases, prompts, settings and outcomes locally; failures and retries are retained and a small authorized smoke test succeeds.
 - **M4 — Deterministic evaluation:** versioned scoring rules are implemented and tested against known valid, invalid and missing responses; raw records and failures remain accessible.
 - **M5 — Dashboard and exports:** a local dashboard displays traceable summaries with failure denominators and exports records and configuration.

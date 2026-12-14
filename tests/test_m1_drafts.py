@@ -1,4 +1,4 @@
-"""Offline structural checks for unreviewed M1 draft data."""
+"""Offline structural checks for reviewed M1 pilot data."""
 
 import json
 import string
@@ -15,14 +15,14 @@ def read_json(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-class DraftValidationTests(unittest.TestCase):
+class PilotValidationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.benchmark = read_json("data/benchmark/cases.v1.json")
         cls.prompts = read_json("data/prompts/templates.v1.json")
 
     def test_benchmark_schema_and_counts(self):
-        self.assertEqual(self.benchmark["schema_version"], "1.0-draft")
+        self.assertEqual(self.benchmark["schema_version"], "1.0")
         cases = self.benchmark["cases"]
         self.assertEqual(len(cases), 12)
         self.assertEqual(len({case["id"] for case in cases}), 12)
@@ -33,8 +33,8 @@ class DraftValidationTests(unittest.TestCase):
                 for key in ("id", "version", "review_status", "category", "source", "expected_answer", "scoring"):
                     self.assertIsInstance(case[key], str)
                     self.assertTrue(case[key].strip())
-                self.assertEqual(case["version"], "1.0-draft")
-                self.assertEqual(case["review_status"], "needs_human_review")
+                self.assertEqual(case["version"], "1.0")
+                self.assertEqual(case["review_status"], "reviewed_for_pilot")
                 self.assertEqual(case["scoring"], "json_answer_exact_v1")
                 self.assertEqual(set(case["task"]), LANGUAGES)
                 for task in case["task"].values():
@@ -45,7 +45,7 @@ class DraftValidationTests(unittest.TestCase):
         self.assertTrue(any(answer != "NOT_FOUND" for answer in qa))
 
     def test_template_schema_and_coverage(self):
-        self.assertEqual(self.prompts["schema_version"], "1.0-draft")
+        self.assertEqual(self.prompts["schema_version"], "1.0")
         templates = self.prompts["templates"]
         self.assertEqual(len(templates), 6)
         self.assertEqual(len({item["id"] for item in templates}), 6)
@@ -57,8 +57,8 @@ class DraftValidationTests(unittest.TestCase):
                 for key in ("id", "version", "review_status", "language", "strategy", "template"):
                     self.assertIsInstance(item[key], str)
                     self.assertTrue(item[key].strip())
-                self.assertEqual(item["version"], "1.0-draft")
-                self.assertEqual(item["review_status"], "needs_human_review")
+                self.assertEqual(item["version"], "1.0")
+                self.assertEqual(item["review_status"], "reviewed_for_pilot")
                 fields = [name for _, name, _, _ in string.Formatter().parse(item["template"])
                           if name is not None]
                 self.assertCountEqual(fields, ["task", "source"])

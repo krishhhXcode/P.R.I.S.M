@@ -4,7 +4,7 @@ This protocol is a plan, not evidence of an implemented or executed experiment.
 
 ## Matrix and review
 
-The planned full matrix is 12 cases × 3 instruction languages (English, Hindi, Hinglish) × 2 strategies (direct, structured) × 2 configurable models = 144 planned requests per complete single repetition, before retries. The draft allocates four cases each to structured information extraction, classification, and document-based question answering, including answerable and unanswerable QA. All cases and language variants require human review; none is approved. Model identifiers, provider choices, repetitions and retry rules are not yet decided. Manually review each language variant for equivalent task content, difficulty and a consistent expected answer before any run; version benchmark cases and prompt templates.
+The planned full matrix is 12 cases × 3 instruction languages (English, Hindi, Hinglish) × 2 strategies (direct, structured) × 2 configurable models = 144 planned requests per complete single repetition, before retries. The pilot allocates four cases each to structured information extraction, classification, and document-based question answering, including answerable and unanswerable QA. The cases and templates are accepted for the small pilot following the reported reviews documented in `data/benchmark/REVIEW.md`; this is not professional translation validation. Model identifiers, provider choices, repetitions and retry rules are not yet decided. Maintain versioned cases and templates, and review substantive changes for equivalent task content, difficulty and consistent expected answers before use.
 
 ## Controls and execution
 

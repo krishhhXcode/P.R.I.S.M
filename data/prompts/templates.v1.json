@@ -1,50 +1,50 @@
 {
-  "schema_version": "1.0-draft",
+  "schema_version": "1.0",
   "templates": [
     {
       "id": "en-direct-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "en",
       "strategy": "direct",
       "template": "Use only the source as evidence. If there is insufficient evidence to answer the task, use NOT_FOUND. For extraction and document questions, preserve the source wording and capitalization exactly; for classification, use the specified label, which need not appear in the source. Return only a JSON object with exactly one key \"answer\" and a string value; do not include Markdown fences or extra text.\nTask: {task}\nSource: {source}"
     },
     {
       "id": "en-structured-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "en",
       "strategy": "structured",
       "template": "Use only the source as evidence. If there is insufficient evidence to answer the task, use NOT_FOUND. For extraction and document questions, preserve the source wording and capitalization exactly; for classification, use the specified label, which need not appear in the source. Return only a JSON object with exactly one key \"answer\" and a string value; do not include Markdown fences or extra text.\n1. Read the task and source.\n2. Determine whether the evidence supports an answer.\n3. Apply the response rules.\nTask: {task}\nSource: {source}"
     },
     {
       "id": "hi-direct-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "hi",
       "strategy": "direct",
       "template": "केवल स्रोत को प्रमाण के रूप में उपयोग करें। यदि कार्य का उत्तर देने के लिए पर्याप्त प्रमाण नहीं है, तो NOT_FOUND इस्तेमाल करें। निष्कर्षण और दस्तावेज़ से जुड़े प्रश्नों के लिए स्रोत की शब्दावली और बड़े-छोटे अक्षर ठीक वैसे ही रखें; वर्गीकरण के लिए निर्दिष्ट लेबल इस्तेमाल करें, जिसका स्रोत में होना आवश्यक नहीं है। केवल एक JSON ऑब्जेक्ट दें जिसमें ठीक एक कुंजी \"answer\" हो और उसका मान स्ट्रिंग हो; Markdown फ़ेंस या अतिरिक्त पाठ न दें।\nकार्य: {task}\nस्रोत: {source}"
     },
     {
       "id": "hi-structured-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "hi",
       "strategy": "structured",
       "template": "केवल स्रोत को प्रमाण के रूप में उपयोग करें। यदि कार्य का उत्तर देने के लिए पर्याप्त प्रमाण नहीं है, तो NOT_FOUND इस्तेमाल करें। निष्कर्षण और दस्तावेज़ से जुड़े प्रश्नों के लिए स्रोत की शब्दावली और बड़े-छोटे अक्षर ठीक वैसे ही रखें; वर्गीकरण के लिए निर्दिष्ट लेबल इस्तेमाल करें, जिसका स्रोत में होना आवश्यक नहीं है। केवल एक JSON ऑब्जेक्ट दें जिसमें ठीक एक कुंजी \"answer\" हो और उसका मान स्ट्रिंग हो; Markdown फ़ेंस या अतिरिक्त पाठ न दें।\n1. कार्य और स्रोत पढ़ें।\n2. तय करें कि प्रमाण उत्तर देने के लिए पर्याप्त है या नहीं।\n3. उत्तर के नियम लागू करें।\nकार्य: {task}\nस्रोत: {source}"
     },
     {
       "id": "hinglish-direct-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "hinglish",
       "strategy": "direct",
       "template": "Sirf source ko evidence ke roop mein use kijiye. Agar task ka answer dene ke liye sufficient evidence nahi hai, to NOT_FOUND use kijiye. Extraction aur document questions ke liye source ki wording aur capitalization bilkul waise hi rakhiye; classification ke liye specified label use kijiye, jiska source mein hona zaroori nahi hai. Sirf ek JSON object dijiye jismein exactly ek key \"answer\" ho aur uski value string ho; Markdown fences ya extra text mat dijiye.\nTask: {task}\nSource: {source}"
     },
     {
       "id": "hinglish-structured-v1",
-      "version": "1.0-draft",
-      "review_status": "needs_human_review",
+      "version": "1.0",
+      "review_status": "reviewed_for_pilot",
       "language": "hinglish",
       "strategy": "structured",
       "template": "Sirf source ko evidence ke roop mein use kijiye. Agar task ka answer dene ke liye sufficient evidence nahi hai, to NOT_FOUND use kijiye. Extraction aur document questions ke liye source ki wording aur capitalization bilkul waise hi rakhiye; classification ke liye specified label use kijiye, jiska source mein hona zaroori nahi hai. Sirf ek JSON object dijiye jismein exactly ek key \"answer\" ho aur uski value string ho; Markdown fences ya extra text mat dijiye.\n1. Task aur source padhiye.\n2. Tay kijiye ki evidence answer dene ke liye sufficient hai ya nahi.\n3. Response rules apply kijiye.\nTask: {task}\nSource: {source}"

@@ -2,12 +2,14 @@
 
 ## M0 — foundation
 
-Complete and committed. The local repository, canonical documentation, setup and foundation checks exist.
+Complete and committed. Local repository, documentation, setup and foundation checks exist.
 
 ## M1 — benchmark and prompt design
 
-Status: in review, not complete. Twelve cases and six templates are drafts requiring human review. The selected categories are structured information extraction, classification and document-based question answering, with answerable and unanswerable QA. The M1-002 revision clarifies the response and abstention rules, revises cases and keeps English source text fixed across conditions. Targeted offline validation checks the draft structure, not its linguistic quality or correctness.
+Accepted for this small pilot. Krish reported reviewing all 12 cases and six templates; the master architect also reviewed the revised cases and templates. The two ambiguous extraction tasks were corrected. See `data/benchmark/REVIEW.md` for the record and its limits. The pilot uses English source content throughout, variable code-mixed Hinglish and a modest direct-versus-structured contrast. No professional translation validation is claimed.
 
-Pending: human review of every case and language/strategy template, correction and versioning of any resulting changes, and review approval. Provider selection, models and verified pricing remain deferred. No model calls, experimental results, runner, evaluator or dashboard exist.
+## M2 — provider integration foundation
 
-Next action: have reviewers use the checklist in `data/benchmark/README.md`, record their findings and revise drafts before approving M1.
+In progress. A validated provider contract and deterministic fake provider support offline development only; fake responses and timing are simulated, not experimental results. No real provider or model has been selected or verified; no credentials or network calls are needed. Two suitable real model integrations must be selected, verified and tested before M2 can be complete. There is no experiment runner, persistent response history, production evaluator, dashboard or results export.
+
+Next action: choose and authorize suitable real integrations in a later task, then implement and test them. Actual model experiments require explicit authorization.

@@ -10,7 +10,7 @@ Provider selection, model identifiers and pricing are not verified. Keep them co
 
 ## 2026-12-14 — Pilot scope and experimental integrity
 
-Plan for 12 manually reviewed cases in three categories, three instruction languages, two prompt strategies and two configurable models. The categories were subsequently selected as recorded below; the cases remain draft. Keep prompt engineering in scope; learned soft prompt tuning is a separate future extension. Preserve failures, missing usage and cost, raw records and reproducible scoring.
+Plan for 12 manually reviewed cases in three categories, three instruction languages, two prompt strategies and two configurable models. The categories were subsequently selected and the cases accepted for the small pilot, as recorded below. Keep prompt engineering in scope; learned soft prompt tuning is a separate future extension. Preserve failures, missing usage and cost, raw records and reproducible scoring.
 
 ## 2026-12-14 — M1 categories and draft format
 
@@ -18,4 +18,8 @@ Use structured information extraction, classification and document-based questio
 
 ## 2026-12-14 — Fixed English source in M1 draft
 
-Keep each case source in English across instruction-language and strategy conditions to isolate instruction variation while holding source text constant. Conclusions are limited to instruction-language variation over English source content and do not establish performance on translated sources. Hinglish is code-mixed and variable; all variants remain subject to human review.
+Keep each case source in English across instruction-language and strategy conditions to isolate instruction variation while holding source text constant. Conclusions are limited to instruction-language variation over English source content and do not establish performance on translated sources. Hinglish is code-mixed and variable; subsequent review is recorded below.
+
+## 2026-12-14 — Pilot review and offline provider foundation
+
+Accept the reviewed cases and templates as version 1.0 for the limited pilot, based on the reported reviews recorded in `data/benchmark/REVIEW.md`, without claiming professional translation validation. Use a common validated provider contract and an explicitly fake offline implementation for development. Defer selection and verification of real providers and models.
