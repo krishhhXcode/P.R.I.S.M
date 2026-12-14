@@ -1,6 +1,6 @@
 # M6 six-request smoke-test plan
 
-Status: prepared and tested offline only. No M6 real smoke test or full pilot has been run. This smoke test checks the pipeline; it is not a representative benchmark or evidence of model performance. The hard budget is ₹0.
+Status: a six-request real pipeline smoke test has been reported; the full pilot has not been run. This smoke test checks the pipeline; it is not a representative benchmark or evidence of model performance. The hard budget is ₹0.
 
 ## Exact planned matrix
 
@@ -44,10 +44,14 @@ For a no-network rehearsal, use `--provider fake --execute --request-limit 6 --d
 
 ## Inspect and dashboard
 
-Review the printed attempt status and error-code counts, the number of attempts with missing or unknown usage, and `total_attempts`, `scored_attempts`, `format_assessed_attempts`, `format_valid_attempts`, `correct_attempts` and status counts. Failures, unfinished attempts and unscorable or missing responses must remain visible; a denominator is the recorded attempts or assessed/scored subset, not the six planned requests if the run stopped early. The output never infers a cost. The provider adapter and attempt schema do not retain the provider finish reason; a successful adapter status does not prove generation finished normally, and truncation cannot be assessed from these records. Capturing finish reasons requires a separately reviewed provider-record and persistence schema change. Preserve the database locally and protect its prompts and responses.
+Review the printed attempt status and error-code counts, the number of attempts with missing or unknown usage, and `total_attempts`, `scored_attempts`, `format_assessed_attempts`, `format_valid_attempts`, `correct_attempts` and status counts. Failures, unfinished attempts and unscorable or missing responses must remain visible; a denominator is the recorded attempts or assessed/scored subset, not the six planned requests if the run stopped early. The output never infers a cost. Future new databases retain the provider finish reason when supplied: `length` indicates an output limit, while a missing value is unknown. A successful adapter status or correct answer alone does not prove normal completion. Older databases lack the field and are read as unknown; the runner refuses new writes to those databases without a separate migration. Preserve the database locally and protect its prompts and responses.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address localhost
 ```
 
 In the local dashboard select the new database, then the printed run and evaluation batch. Inspect attempt status, error code/message, missing usage, simulation provenance and evaluation counts; export only if needed. Do not mix this smoke test with real pilot results. Review filters and denominators before drawing any conclusions.
+
+## Reported smoke outcome
+
+The saved run was labelled `m6_smoke_test`. All six attempts succeeded, all six responses were format-valid and evaluated correct, and usage was present for all six. The GPT OSS Hindi/structured QA response recorded 256 output tokens against its 256-token maximum; its answer was correct but its finish reason was not saved, so normal completion versus truncation is unknown. This unbalanced pipeline smoke test is not a model comparison or the full pilot; no cost is inferred.

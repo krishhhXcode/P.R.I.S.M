@@ -94,6 +94,7 @@ def load_records(path, run_id, batch_id):
             records = []
             for row in rows:
                 record = dict(row)
+                record.setdefault('finish_reason', None)
                 record['run_purpose'] = purpose
                 if record['evaluation_id'] is None:
                     record['batch_id'] = batch_id

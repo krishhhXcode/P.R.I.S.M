@@ -63,3 +63,7 @@ Prepare six selected requests covering two models, three languages, both strateg
 ## 2026-12-14 — M6 purpose and completion limits
 
 Store the smoke purpose per run in a metadata table created only in a new empty database; do not migrate prior databases, whose purpose remains unknown. Include the purpose in dashboard exports. Use a 256-token completion maximum per request, not a usage prediction. Existing provider and attempt records do not retain finish reasons; do not infer normal completion or absence of truncation from success status.
+
+## 2026-12-14 — Finish-reason recording
+
+Record provider finish reasons for future responses in new attempt tables and expose them in dashboard exports; unknown remains null. Read older databases without inventing reasons and refuse new attempts in their legacy schema until a separately reviewed migration. The six-request smoke result is an unbalanced pipeline check, not a full-pilot comparison.

@@ -19,3 +19,4 @@
 - Recorded the reported project-venv setup, 44-test review and local one-case dashboard/export check; marked M5 complete for its stated criteria.
 - Prepared a gated six-request M6 smoke-test plan and offline rehearsal; no M6 live test or full pilot was run.
 - Added M6 smoke-purpose metadata and export context, increased the completion-token maximum to 256, tightened model ID validation, and documented unavailable finish reasons.
+- Recorded the reported six-request M6 smoke outcome and added finish-reason capture for future attempts; historical databases are not migrated.

@@ -90,7 +90,8 @@ def main(argv=None):
     print('Error codes:', json.dumps(dict(Counter(row['error_code'] for row in records if row['error_code'])), sort_keys=True))
     print('Usage missing or unknown:', sum(row['usage_present'] != 1 for row in records), '/', len(records))
     print('Evaluation counts:', json.dumps(summarize_evaluations(results), sort_keys=True))
-    print('Finish reasons are not retained; response completion or truncation cannot be verified from these records.')
+    print('Finish reasons (null means unknown; length indicates an output limit):',
+          json.dumps(dict(Counter(row['finish_reason'] or 'unknown' for row in records)), sort_keys=True))
     print('Inspect the saved run and selected evaluation batch in the local dashboard. No cost was inferred.')
     if len(records) != plan.request_count or any(row['status'] != 'success' for row in records):
         print('Smoke test incomplete or failed; inspect saved attempts before any further action.')

@@ -43,7 +43,7 @@ try:
     st.write('Evaluation status counts', stats['status_counts'])
     st.caption('Missing values are null; latency is milliseconds. Token usage is shown only when recorded.')
     display_fields = ['id', 'model', 'language', 'strategy', 'case_id', 'status', 'evaluation_status',
-                      'format_valid', 'correct', 'simulated', 'error_code', 'error_message', 'latency_ms', 'usage_present', 'input_tokens', 'output_tokens']
+                      'format_valid', 'correct', 'simulated', 'finish_reason', 'error_code', 'error_message', 'latency_ms', 'usage_present', 'input_tokens', 'output_tokens']
     st.dataframe([{key: row[key] for key in display_fields} for row in filtered], hide_index=True)
     st.subheader('Comparison within the selected records')
     dimension = st.selectbox('Compare by', ['model', 'language', 'strategy', 'case_id'])
@@ -66,6 +66,8 @@ try:
             st.text(row['prompt'])
             st.text('Raw response')
             st.text(row['raw_response'] if row['raw_response'] is not None else '(missing)')
+            st.text('Finish reason (length = output limit; missing = unknown)')
+            st.text(row['finish_reason'] if row['finish_reason'] is not None else '(unknown)')
             st.text('Error code')
             st.text(row['error_code'] if row['error_code'] is not None else '(missing)')
             st.text('Error message')

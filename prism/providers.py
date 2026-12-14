@@ -69,6 +69,7 @@ class ProviderResponse:
     usage: TokenUsage | None = None
     error: ProviderError | None = None
     simulated: bool = False
+    finish_reason: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.request, ProviderRequest):
@@ -81,6 +82,8 @@ class ProviderResponse:
             raise ValueError("latency_ms must be a finite nonnegative number")
         if self.usage is not None and not isinstance(self.usage, TokenUsage):
             raise ValueError("usage must be TokenUsage or None")
+        if self.finish_reason is not None and (not isinstance(self.finish_reason, str) or not self.finish_reason.strip()):
+            raise ValueError("finish_reason must be a nonempty string or None")
         if type(self.simulated) is not bool:
             raise ValueError("simulated must be a boolean")
         if self.status == "success":

@@ -115,7 +115,7 @@ _SCHEMA = '''CREATE TABLE IF NOT EXISTS attempts (
     settings_json TEXT NOT NULL, prompt TEXT NOT NULL, status TEXT NOT NULL,
     raw_response TEXT, error_code TEXT, error_message TEXT, raw_error TEXT,
     latency_ms REAL, usage_present INTEGER, input_tokens INTEGER, output_tokens INTEGER,
-    simulated INTEGER
+    simulated INTEGER, finish_reason TEXT
 )'''
 
 
@@ -150,6 +150,9 @@ def run_experiment(plan: ExperimentPlan, database: str | Path, *, request_limit:
         raise ValueError('purpose must be a nonempty string or None')
     run_id = uuid.uuid4().hex
     with closing(sqlite3.connect(str(database))) as db:
+        attempts_exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='attempts'").fetchone()
+        if attempts_exists and 'finish_reason' not in {row[1] for row in db.execute('PRAGMA table_info(attempts)')}:
+            raise ValueError('legacy attempts schema lacks finish_reason; use a new database; no migration performed')
         if purpose is not None:
             if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' LIMIT 1").fetchone():
                 raise ValueError('run purpose requires a new, empty database; no migration is performed')
@@ -186,11 +189,11 @@ def run_experiment(plan: ExperimentPlan, database: str | Path, *, request_limit:
             error = result.error
             usage = result.usage
             db.execute('''UPDATE attempts SET status=?, raw_response=?, error_code=?, error_message=?, raw_error=?,
-                latency_ms=?, usage_present=?, input_tokens=?, output_tokens=?, simulated=? WHERE id=?''',
+                latency_ms=?, usage_present=?, input_tokens=?, output_tokens=?, simulated=?, finish_reason=? WHERE id=?''',
                 (result.status, result.raw_response, error.code if error else None,
                  error.message if error else None, error.raw_error if error else None, result.latency_ms,
                  int(usage is not None), usage.input_tokens if usage else None,
-                 usage.output_tokens if usage else None, int(result.simulated), cursor.lastrowid))
+                 usage.output_tokens if usage else None, int(result.simulated), result.finish_reason, cursor.lastrowid))
             db.commit()
             if error is not None and error.code in STOP_ERROR_CODES:
                 break
@@ -204,4 +207,7 @@ def inspect_attempts(database: str | Path, run_id: str) -> list[dict]:
     uri = Path(database).resolve().as_uri() + '?mode=ro'
     with closing(sqlite3.connect(uri, uri=True)) as db:
         db.row_factory = sqlite3.Row
-        return [dict(row) for row in db.execute('SELECT * FROM attempts WHERE run_id=? ORDER BY id', (run_id,))]
+        records = [dict(row) for row in db.execute('SELECT * FROM attempts WHERE run_id=? ORDER BY id', (run_id,))]
+        for record in records:
+            record.setdefault('finish_reason', None)
+        return records

@@ -83,7 +83,10 @@ class GroqProvider:
                 code, f"Groq returned HTTP {status}.", raw_error=safe_raw))
         try:
             data = json.loads(raw)
-            text = data["choices"][0]["message"]["content"]
+            choice = data["choices"][0]
+            text = choice["message"]["content"]
+            reported_finish = choice.get("finish_reason")
+            finish_reason = _safe(reported_finish, key) if isinstance(reported_finish, str) and reported_finish.strip() else None
             if not isinstance(text, str):
                 raise ValueError("message content is not text")
             raw_usage = data.get("usage")
@@ -97,4 +100,4 @@ class GroqProvider:
         except (ValueError, TypeError, KeyError, IndexError, AttributeError):
             return ProviderResponse(request, "error", None, latency, error=ProviderError(
                 "malformed_response", "Groq returned an invalid chat-completion response.", raw_error=safe_raw))
-        return ProviderResponse(request, "success", _safe(text, key), latency, usage=usage)
+        return ProviderResponse(request, "success", _safe(text, key), latency, usage=usage, finish_reason=finish_reason)

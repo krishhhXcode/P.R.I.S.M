@@ -50,7 +50,7 @@ class SmokePlanTests(unittest.TestCase):
             self.assertEqual(main(['--execute', '--request-limit', '6', '--database', str(self.database)]), 0)
         self.assertIn('planned requests: 6', output.getvalue())
         self.assertIn('256 (maximum, not predicted usage)', output.getvalue())
-        self.assertIn('Finish reasons are not retained', output.getvalue())
+        self.assertIn('Finish reasons (null means unknown; length indicates an output limit)', output.getvalue())
         with closing(sqlite3.connect(self.database)) as db:
             self.assertEqual(db.execute('SELECT COUNT(*), MIN(simulated), MAX(simulated) FROM attempts').fetchone(), (6, 1, 1))
             self.assertEqual(db.execute('SELECT COUNT(*) FROM evaluations').fetchone()[0], 6)
@@ -108,15 +108,6 @@ class SmokePlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'new, empty database'):
             run_experiment(build_plan(), self.database, request_limit=6, purpose='m6_smoke_test')
         self.assertEqual(self.database.read_bytes(), before)
-
-    def test_finish_reason_is_not_retained_and_must_not_be_assumed_complete(self):
-        body = json.dumps({'choices': [{'message': {'content': 'partial'}, 'finish_reason': 'length'}]})
-        provider = GroqProvider(transport=lambda *_: (200, body))
-        with patch('prism.groq_provider.os.environ.get', return_value='fake-key'):
-            result = provider.generate(build_plan(provider='groq').attempts[0].request)
-        self.assertEqual(result.status, 'success')
-        self.assertEqual(result.raw_response, 'partial')
-        self.assertFalse(hasattr(result, 'finish_reason'))
 
     def test_groq_execution_requires_both_attestations(self):
         with contextlib.redirect_stdout(io.StringIO()), patch.object(GroqProvider, 'generate', side_effect=AssertionError('unexpected call')):
