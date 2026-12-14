@@ -16,10 +16,16 @@ Krish reported that the Groq billing page showed the $0 Free plan as current. Th
 
 ## M3 — runner and local persistence
 
-Complete for runner and persistence. Krish reported a one-request real Groq smoke test for `extract-01`, English/direct, model `openai/gpt-oss-20b`, planned and saved successfully in `prism_smoke.sqlite3`. The record had `simulated=0`; the response `{"answer":"Cedar"}` was manually inspected and matched the expected answer. This was a runner/persistence smoke test, not the full benchmark or an automated evaluation. No cost or other metrics are asserted. A later end-to-end storage-and-evaluation smoke test remains pending.
+Complete for runner and persistence. Krish reported a one-request real Groq smoke test for `extract-01`, English/direct, model `openai/gpt-oss-20b`, planned and saved successfully in `prism_smoke.sqlite3`. The record had `simulated=0`; the response `{"answer":"Cedar"}` was manually inspected and matched the expected answer. This was a runner/persistence smoke test, not the full benchmark or an automated evaluation. No cost or other metrics are asserted. A later evaluator check on a temporary copy is recorded under M4.
 
 ## M4 — deterministic evaluation
 
-In progress, pending review of the implementation and tests. Offline evaluation implements `json_answer_exact_v1` and appends separately identifiable batches without changing attempts. Legacy draft evaluation tables without batch identifiers are refused without modification and require explicit migration. It separates JSON format validity from answer correctness, provider failures, unfinished attempts, missing responses and version mismatches. The expected answer is read from a version-labelled benchmark file; labels are checked but content hashes are not, so the matching file must remain unchanged. No benchmark has run. The hard budget remains ₹0.
+Complete for the stated deterministic evaluator criteria. The 36-test offline suite passed. The master architect reported evaluating a temporary copy of the one-case real smoke database: `json_answer_exact_v1` returned correct and format-valid for `{"answer":"Cedar"}`, and SQLite readback summarized one correct out of one scored attempt with `simulated=0`. The original smoke database was unchanged and no API call was made. This is neither a full benchmark nor a representative accuracy result. Benchmark version labels are checked but content hashes are not; legacy draft evaluation tables without batch IDs require explicit migration.
 
-Next action: review M4 and its tests; a later end-to-end storage-and-evaluation smoke test requires separate authorization. M5 dashboard and exports are not implemented.
+## M5 — local dashboard and export
+
+Complete for the stated dashboard and export criteria. A read-only local Streamlit dashboard selects one run and one evaluation batch, filters and compares selected records, displays counts and recorded usage, and exports selected records as JSON. Streamlit 1.59.1 was installed in the project virtual environment, and the 44-test offline suite passed during master review. A prior headless check used system Python.
+
+Krish opened the local dashboard and downloaded JSON from a copy of the one-case smoke-test database. The master architect inspected the download and reported run and batch context, filters, and one real `extract-01` record marked format-valid and correct. No API call occurred during this dashboard check, and the original smoke database was unchanged. This one case is not a full benchmark or evidence of general model performance. Evaluation requires the matching unchanged versioned benchmark file; content hashes are not verified, and the dashboard does not calculate cost. The ₹0 budget remains binding.
+
+Next action: await the next assigned milestone task; do not run a benchmark without separate authorization.

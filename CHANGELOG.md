@@ -14,3 +14,6 @@
 - Updated the M3 runner to stop on authentication, rate-limit and Cloudflare-block errors, preserve unknown provenance until a provider response, and test prompt combinations offline.
 - Recorded the reported one-request real M3 runner/persistence smoke test and added offline version-checked exact-answer evaluation; M4 awaits review.
 - Added evaluation batch identifiers, safe legacy-schema refusal and SQLite-compatible summary counts; M4 remains under review.
+- Recorded the reported M4 review and temporary-copy evaluator check; added a local read-only dashboard and JSON export for review.
+- Improved dashboard error visibility, comparison counts and export context; invalid export values now produce a clear error. Project-venv setup and browser review remain pending.
+- Recorded the reported project-venv setup, 44-test review and local one-case dashboard/export check; marked M5 complete for its stated criteria.

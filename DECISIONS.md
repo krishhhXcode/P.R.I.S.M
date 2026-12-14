@@ -47,3 +47,11 @@ Accept the reported one-request runner/persistence smoke test for M3; it is not 
 ## 2026-12-14 — Evaluation batches and draft compatibility
 
 Assign each evaluation call a unique batch ID and reject summaries mixing batches. Refuse legacy evaluation tables without batch IDs without changing their schema or rows; migration requires a separate explicit task. Boolean and SQLite integer flags share the same summary semantics, with unknowns excluded from assessed denominators.
+
+## 2026-12-14 — M4 review and local M5 dashboard
+
+Mark M4 complete for the stated evaluator criteria based on the reported 36-test suite and successful temporary-copy smoke evaluation, without claiming benchmark accuracy. Use a read-only local Streamlit dashboard selecting a single evaluation batch, with JSON export preserving missing values and provenance. M5 remains in review; benchmark content-hash and legacy-schema limitations persist.
+
+## 2026-12-14 — M5 verification and completion
+
+Mark M5 complete for its stated dashboard and export criteria following the reported project-venv installation, 44-test master review, local dashboard check and inspection of a one-case export. The check made no API call and did not change the original smoke database. One case is not evidence of general model performance. Benchmark content hashes remain unverified and the dashboard does not calculate cost.

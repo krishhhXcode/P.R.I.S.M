@@ -1,6 +1,6 @@
 # Planned pilot protocol
 
-This protocol describes the planned pilot. A single runner/persistence smoke request has been reported; no benchmark has been executed.
+This protocol describes the planned pilot. A single runner/persistence smoke request and an evaluator check on a temporary copy have been reported; no benchmark has been executed.
 
 ## Matrix and review
 

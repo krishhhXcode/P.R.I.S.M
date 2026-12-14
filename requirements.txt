@@ -1,2 +1,2 @@
-# No third-party dependencies are required for the M0 foundation check.
-# Future milestones will add and verify only the packages they need.
+# Offline tests use the Python standard library; Streamlit powers the local dashboard.
+streamlit==1.59.1
