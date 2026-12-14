@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Drafted a demo script, portfolio description, LinkedIn announcement and dashboard screenshot checklist for review; no presentation was published.
+
 - Corrected the offline dry-run status and clarified its hypothetical additional verification reserve; future live work still requires verified current access, quota and authorization.
 
 - Reviewed setup, local dashboard, evaluation, data availability and offline analysis reproduction documentation; M7 remains in progress pending presentation and final review.
